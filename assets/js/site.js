@@ -294,7 +294,7 @@
         cards.forEach((o) => { if (o !== c && !o.v.muted) { setSound(o, false); sync(o); } });
         setSound(c, true);
         c.v.currentTime = 0;
-        c.v.play().catch(() => {});
+        c.v.play().catch(() => { setSound(c, false); sync(c); });
       } else {
         setSound(c, false);
         sync(c);
