@@ -1,18 +1,19 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="no-js">
 <head>
 <meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<script>(function(){var t;try{t=localStorage.getItem('av-theme')}catch(e){}if(t!=='light'&&t!=='dark')t=window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';var d=document.documentElement;d.setAttribute('data-theme',t);d.classList.remove('no-js');d.classList.add('js')})()</script>
 <title>Aerovise — Websites and AI automation for small businesses</title>
-<meta name="description" content="Aerovise is a two-founder studio designing bespoke websites and AI automation for small businesses in the US, UK, UAE and Bangladesh. Most sites live in 2–4 weeks." />
+<meta name="description" content="Aerovise is a two-founder studio designing bespoke, hand-coded websites and AI automation for small businesses in the US, UK, UAE and Bangladesh. Most sites live in 2–4 weeks." />
 <link rel="canonical" href="https://aerovise.tech/" />
-<meta name="theme-color" content="#F3F2EE" />
+<meta name="theme-color" content="#F3F2EE" media="(prefers-color-scheme: light)" />
+<meta name="theme-color" content="#09090D" media="(prefers-color-scheme: dark)" />
 <meta name="author" content="Saif Alamgir, Sharafat Alamgir" />
-
 <meta property="og:type" content="website" />
 <meta property="og:site_name" content="Aerovise" />
 <meta property="og:title" content="Aerovise — Look as good online as you are in person" />
-<meta property="og:description" content="Bespoke websites and AI automation for small businesses. Two founders, no templates, most sites live in 2–4 weeks." />
+<meta property="og:description" content="Bespoke, hand-coded websites and AI automation for small businesses. Two founders, no templates, most sites live in 2–4 weeks." />
 <meta property="og:url" content="https://aerovise.tech/" />
 <meta property="og:image" content="https://aerovise.tech/assets/img/og.jpg" />
 <meta property="og:image:width" content="1200" />
@@ -21,15 +22,13 @@
 <meta name="twitter:title" content="Aerovise — Look as good online as you are in person" />
 <meta name="twitter:description" content="Bespoke websites and AI automation for small businesses." />
 <meta name="twitter:image" content="https://aerovise.tech/assets/img/og.jpg" />
-
 <link rel="icon" type="image/svg+xml" href="assets/img/favicon.svg" />
 <link rel="icon" type="image/x-icon" href="favicon.ico" sizes="48x48" />
 <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png" />
 <link rel="manifest" href="site.webmanifest" />
 <link rel="preload" href="assets/fonts/mona-sans.woff2" as="font" type="font/woff2" crossorigin />
 <link rel="preload" href="assets/fonts/fraunces-mark.woff2" as="font" type="font/woff2" crossorigin />
-<link rel="stylesheet" href="assets/css/site.css?v=6.0" />
-
+<link rel="stylesheet" href="assets/css/site.css?v=7.0" />
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -46,16 +45,9 @@
       "email": "aerovise9@gmail.com",
       "telephone": "+8801978897347",
       "address": { "@type": "PostalAddress", "addressLocality": "Chattogram", "addressCountry": "BD" },
-      "founder": [
-        { "@type": "Person", "name": "Saif Alamgir" },
-        { "@type": "Person", "name": "Sharafat Alamgir" }
-      ],
+      "founder": [ { "@type": "Person", "name": "Saif Alamgir" }, { "@type": "Person", "name": "Sharafat Alamgir" } ],
       "knowsAbout": ["Web design", "Web development", "E-commerce", "AI automation"],
-      "sameAs": [
-        "https://www.instagram.com/aerovise.tech/",
-        "https://www.facebook.com/profile.php?id=61573357297036",
-        "https://www.fiverr.com/s/kLPkjRb"
-      ]
+      "sameAs": [ "https://www.instagram.com/aerovise.tech/", "https://www.facebook.com/profile.php?id=61573357297036", "https://www.fiverr.com/s/kLPkjRb" ]
     },
     {
       "@type": "FAQPage",
@@ -76,12 +68,16 @@
 
 <body>
 <a href="#main" class="skip">Skip to content</a>
+<div class="progress" id="progress" aria-hidden="true"></div>
+<div class="cursor" id="cursor" aria-hidden="true"></div>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
   <defs>
     <symbol id="logo" viewBox="0 0 244 430"><path d="M122 0 0 217l122-37 122 37Z" fill="#544cb7"/><path d="M0 217l122-37 122 37-122 213Z" fill="#8179df"/></symbol>
     <symbol id="i-wa" viewBox="0 0 24 24"><path fill="currentColor" d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2Zm5.8 14.06c-.24.68-1.42 1.3-1.96 1.36-.5.06-1.13.08-1.82-.11-.42-.13-.96-.31-1.65-.61-2.9-1.25-4.79-4.17-4.94-4.37-.14-.19-1.18-1.57-1.18-3 0-1.42.75-2.12 1.01-2.41.27-.29.58-.36.78-.36h.56c.18 0 .42-.07.66.5.24.58.82 2 .89 2.14.07.15.12.32.02.51-.1.19-.15.31-.29.48-.15.17-.31.38-.44.51-.15.15-.3.3-.13.59.17.29.76 1.25 1.63 2.03 1.12 1 2.07 1.31 2.36 1.46.29.15.46.12.63-.07.17-.19.73-.85.92-1.14.19-.29.39-.24.66-.15.27.1 1.7.8 1.99.95.29.14.48.22.55.34.07.12.07.7-.17 1.38Z"/></symbol>
-    <symbol id="i-out" viewBox="0 0 16 16"><path d="M5 11 11 5M6 5h5v5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-out" viewBox="0 0 16 16"><path d="M5 11 11 5M6 5h5v5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-vol" viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9H4Z" fill="currentColor"/><path d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+    <symbol id="i-mute" viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9H4Z" fill="currentColor"/><path d="m16.5 9.5 5 5m0-5-5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
   </defs>
 </svg>
 
@@ -89,46 +85,57 @@
   <div class="hd-in">
     <a class="mark" href="#top" aria-label="Aerovise, back to top"><svg viewBox="0 0 244 430" aria-hidden="true"><use href="#logo"/></svg><b>Aerovise<i>.</i></b></a>
     <nav class="nav" aria-label="Main">
-      <a href="#work">Work</a>
-      <a href="#services">Services</a>
-      <a href="#process">Process</a>
-      <a href="#studio">Studio</a>
-      <a href="#faq">FAQ</a>
+      <a href="#work" data-scramble>Work</a>
+      <a href="#reel" data-scramble>Reel</a>
+      <a href="#services" data-scramble>Services</a>
+      <a href="#process" data-scramble>Process</a>
+      <a href="#studio" data-scramble>Studio</a>
+      <a href="#faq" data-scramble>FAQ</a>
     </nav>
-    <a class="btn btn-ink" href="#contact">Start a project</a>
+    <button class="theme" type="button" id="theme" aria-label="Switch to dark mode">
+      <svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg>
+      <svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M12 2.5v2.2M12 19.3v2.2M4.6 4.6l1.6 1.6M17.8 17.8l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.6 19.4l1.6-1.6M17.8 6.2l1.6-1.6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+    </button>
+    <a class="btn btn-main" href="#contact" data-magnet>Start a project</a>
     <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu" aria-label="Open menu"><i></i><i></i></button>
   </div>
 </header>
 
 <div class="menu" id="menu">
   <a href="#work">Work</a>
+  <a href="#reel">Reel</a>
   <a href="#services">Services</a>
   <a href="#process">Process</a>
   <a href="#studio">Studio</a>
   <a href="#faq">FAQ</a>
-  <a class="btn btn-ink" href="#contact">Start a project</a>
+  <a class="btn btn-main" href="#contact">Start a project</a>
 </div>
 
 <main id="main">
 
   <!-- Hero -->
   <section class="hero" id="top" aria-labelledby="hero-h">
+    <div class="grid-bg" aria-hidden="true"></div>
     <div class="wrap">
-      <p class="status"><i aria-hidden="true"></i>Taking new projects</p>
-      <h1 class="display display-xl" id="hero-h">Look as good online as you are in person.</h1>
-      <div class="hero-row">
-        <p class="lede">Aerovise designs and builds bespoke websites and AI automation for salons, shops and service businesses. Two founders, no templates, and most sites go live in 2–4 weeks.</p>
-        <div class="ctas">
-          <a class="btn btn-ink" href="#contact">Start a project</a>
-          <a class="btn btn-line" href="#work">See the work</a>
+      <div class="hero-grid">
+        <div>
+          <p class="status reveal"><i aria-hidden="true"></i>Taking new projects</p>
+          <h1 class="display display-xl" id="hero-h" data-split>Look as good online as you are <span class="grad">in person.</span></h1>
+          <p class="lede reveal" data-delay="350">Aerovise designs and hand-codes websites and AI automation for salons, shops and service businesses. Two founders, no templates, and most sites go live in <span class="nw">2–4 weeks</span>.</p>
+          <div class="ctas reveal" data-delay="500">
+            <a class="btn btn-main" href="#contact" data-magnet>Start a project</a>
+            <a class="btn btn-line" href="#work" data-magnet>See the work</a>
+          </div>
+        </div>
+        <div class="stage" id="stage" aria-label="Interactive 3D Aerovise logo made of particles. Drag to spin it, click to scatter it." role="img">
+          <canvas id="orb"></canvas>
+          <div class="tagcloud" id="tags" aria-hidden="true">
+            <span>Next.js</span><span>React</span><span>GSAP</span><span>WebGL</span><span>Supabase</span><span>AI agents</span><span>n8n</span><span>Figma</span><span>Tailwind</span><span>bKash</span>
+          </div>
+          <p class="stage-hint">Drag to spin it. Click to scatter it.</p>
         </div>
       </div>
-      <div class="showcase">
-        <figure><a href="https://www.vidogisalon.com/" target="_blank" rel="noopener"><div class="frame"><img src="assets/works/vidogi.jpg" alt="Vidogi Salon homepage: “Hair that turns heads” beside a portrait of a blonde client" width="1600" height="840" fetchpriority="high" /></div><figcaption><b>Vidogi Salon</b><span>Scottsdale, Arizona</span></figcaption></a></figure>
-        <figure><a href="https://www.emorah.shop/" target="_blank" rel="noopener"><div class="frame"><img src="assets/works/emorah.jpg" alt="Emorah homepage: a perfume bottle on stone over maroon silk" width="1600" height="753" /></div><figcaption><b>Emorah</b><span>Bangladesh</span></figcaption></a></figure>
-        <figure><a href="https://quiet-squirrel-148a8d.netlify.app/" target="_blank" rel="noopener"><div class="frame"><img src="assets/works/accutech.jpg" alt="Accu Tech Limited homepage: “Offshore teams that work like your own” beside a globe" width="1600" height="840" /></div><figcaption><b>Accu Tech</b><span>Bangladesh</span></figcaption></a></figure>
-      </div>
-      <div class="proof">
+      <div class="proof reveal">
         <span><strong>9 client sites</strong> built</span>
         <span>Clients in <strong>the USA, UAE and Bangladesh</strong></span>
         <span>Replies within <strong>24 hours</strong></span>
@@ -137,81 +144,113 @@
     </div>
   </section>
 
+  <!-- Showcase wall -->
+  <section class="wall" id="wall" aria-label="Sites we've built">
+    <div class="lane">
+      <a href="https://www.vidogisalon.com/" target="_blank" rel="noopener"><img src="assets/works/thumbs/vidogi.jpg" alt="Vidogi Salon" width="640" height="360" loading="lazy" decoding="async" /></a>
+      <a href="https://www.emorah.shop/" target="_blank" rel="noopener"><img src="assets/works/thumbs/emorah.jpg" alt="Emorah" width="640" height="360" loading="lazy" decoding="async" /></a>
+      <a href="https://quiet-squirrel-148a8d.netlify.app/" target="_blank" rel="noopener"><img src="assets/works/thumbs/accutech.jpg" alt="Accu Tech Limited" width="640" height="360" loading="lazy" decoding="async" /></a>
+      <a href="https://www.alhayatalsaeeda.com/" target="_blank" rel="noopener"><img src="assets/works/thumbs/alhayat.jpg" alt="Alhayat Alsaeeda" width="640" height="360" loading="lazy" decoding="async" /></a>
+      <a href="https://femmorah.shop/" target="_blank" rel="noopener"><img src="assets/works/thumbs/femmorah.jpg" alt="Femmorah" width="640" height="360" loading="lazy" decoding="async" /></a>
+      <a href="work/mile-zero/" target="_blank" rel="noopener"><img src="assets/works/thumbs/milezero.jpg" alt="Mile Zero Motor Co." width="640" height="360" loading="lazy" decoding="async" /></a>
+      <a href="https://www.vidogisalon.com/" target="_blank" rel="noopener" aria-hidden="true" tabindex="-1"><img src="assets/works/thumbs/vidogi.jpg" alt="" width="640" height="360" loading="lazy" decoding="async" /></a>
+      <a href="https://www.emorah.shop/" target="_blank" rel="noopener" aria-hidden="true" tabindex="-1"><img src="assets/works/thumbs/emorah.jpg" alt="" width="640" height="360" loading="lazy" decoding="async" /></a>
+      <a href="https://quiet-squirrel-148a8d.netlify.app/" target="_blank" rel="noopener" aria-hidden="true" tabindex="-1"><img src="assets/works/thumbs/accutech.jpg" alt="" width="640" height="360" loading="lazy" decoding="async" /></a>
+      <a href="https://www.alhayatalsaeeda.com/" target="_blank" rel="noopener" aria-hidden="true" tabindex="-1"><img src="assets/works/thumbs/alhayat.jpg" alt="" width="640" height="360" loading="lazy" decoding="async" /></a>
+      <a href="https://femmorah.shop/" target="_blank" rel="noopener" aria-hidden="true" tabindex="-1"><img src="assets/works/thumbs/femmorah.jpg" alt="" width="640" height="360" loading="lazy" decoding="async" /></a>
+      <a href="work/mile-zero/" target="_blank" rel="noopener" aria-hidden="true" tabindex="-1"><img src="assets/works/thumbs/milezero.jpg" alt="" width="640" height="360" loading="lazy" decoding="async" /></a>
+    </div>
+    <div class="lane">
+      <a href="https://www.srfreshexports.com/" target="_blank" rel="noopener"><img src="assets/works/thumbs/srenterprise.jpg" alt="S.R Enterprise" width="640" height="360" loading="lazy" decoding="async" /></a>
+      <a href="https://www.msalamgir.com/" target="_blank" rel="noopener"><img src="assets/works/thumbs/msalamgir.jpg" alt="M/S Alamgir" width="640" height="360" loading="lazy" decoding="async" /></a>
+      <a href="https://kingsautocomplex.netlify.app/" target="_blank" rel="noopener"><img src="assets/works/thumbs/kings.jpg" alt="King’s Auto Complex" width="640" height="360" loading="lazy" decoding="async" /></a>
+      <a href="https://ssbibd.netlify.app/" target="_blank" rel="noopener"><img src="assets/works/thumbs/ssbi.jpg" alt="Sagarika Ship Breaking" width="640" height="360" loading="lazy" decoding="async" /></a>
+      <a href="work/xgen/" target="_blank" rel="noopener"><img src="assets/works/thumbs/xgen.jpg" alt="XGen Group" width="640" height="360" loading="lazy" decoding="async" /></a>
+      <a href="https://www.vidogisalon.com/" target="_blank" rel="noopener"><img src="assets/works/thumbs/vidogi.jpg" alt="Vidogi Salon" width="640" height="360" loading="lazy" decoding="async" /></a>
+      <a href="https://www.srfreshexports.com/" target="_blank" rel="noopener" aria-hidden="true" tabindex="-1"><img src="assets/works/thumbs/srenterprise.jpg" alt="" width="640" height="360" loading="lazy" decoding="async" /></a>
+      <a href="https://www.msalamgir.com/" target="_blank" rel="noopener" aria-hidden="true" tabindex="-1"><img src="assets/works/thumbs/msalamgir.jpg" alt="" width="640" height="360" loading="lazy" decoding="async" /></a>
+      <a href="https://kingsautocomplex.netlify.app/" target="_blank" rel="noopener" aria-hidden="true" tabindex="-1"><img src="assets/works/thumbs/kings.jpg" alt="" width="640" height="360" loading="lazy" decoding="async" /></a>
+      <a href="https://ssbibd.netlify.app/" target="_blank" rel="noopener" aria-hidden="true" tabindex="-1"><img src="assets/works/thumbs/ssbi.jpg" alt="" width="640" height="360" loading="lazy" decoding="async" /></a>
+      <a href="work/xgen/" target="_blank" rel="noopener" aria-hidden="true" tabindex="-1"><img src="assets/works/thumbs/xgen.jpg" alt="" width="640" height="360" loading="lazy" decoding="async" /></a>
+      <a href="https://www.vidogisalon.com/" target="_blank" rel="noopener" aria-hidden="true" tabindex="-1"><img src="assets/works/thumbs/vidogi.jpg" alt="" width="640" height="360" loading="lazy" decoding="async" /></a>
+    </div>
+  </section>
+
   <!-- Work -->
-  <section class="band band-tight" id="work" aria-labelledby="work-h">
+  <section class="sec" id="work" aria-labelledby="work-h" style="padding-top:clamp(40px,5vw,72px)">
     <div class="wrap">
       <div class="sec-head">
-        <h2 class="display display-l" id="work-h">Selected work</h2>
-        <p class="lede">Real sites for real businesses, from a Scottsdale salon to a Dubai importer, plus two concepts we built on spec.</p>
+        <h2 class="display display-l" id="work-h" data-split>Selected work</h2>
+        <p class="lede reveal">Real sites for real businesses, from a Scottsdale salon to a Dubai importer, plus two concepts we built on spec. Hover a card to tilt it.</p>
       </div>
-      <div class="filters" role="group" aria-label="Filter work">
+      <div class="filters reveal" role="group" aria-label="Filter work">
         <button type="button" data-filter="all" aria-pressed="true">All<span data-count="all"></span></button>
         <button type="button" data-filter="client" aria-pressed="false">Client sites<span data-count="client"></span></button>
         <button type="button" data-filter="concept" aria-pressed="false">Concepts<span data-count="concept"></span></button>
       </div>
       <ul class="works" id="works">
         <li class="work" data-kind="client">
-          <a class="work-shot" href="https://www.vidogisalon.com/" target="_blank" rel="noopener" aria-label="Open the Vidogi Salon website"><img src="assets/works/vidogi.jpg" alt="Vidogi Salon homepage" width="1600" height="840" loading="lazy" decoding="async" /></a>
+          <a class="tilt" href="https://www.vidogisalon.com/" target="_blank" rel="noopener" aria-label="Open Vidogi Salon"><div class="tilt-in"><img src="assets/works/vidogi.jpg" alt="Vidogi Salon homepage: “Hair that turns heads” beside a portrait of a blonde client" width="1600" height="840" loading="lazy" decoding="async" /><span class="visit">Visit site<svg aria-hidden="true"><use href="#i-out"/></svg></span></div></a>
           <div class="work-top"><h3>Vidogi Salon</h3><span class="where">Hair salon, Scottsdale, USA</span></div>
           <p>A multi-page site for an Old Town Scottsdale salon: editorial type, arched portfolio imagery, service pages for balayage, extensions and bridal, and a booking flow built for phones.</p>
           <div class="work-foot"><span class="tag tag-live">Live</span><a class="link" href="https://www.vidogisalon.com/" target="_blank" rel="noopener">vidogisalon.com</a></div>
         </li>
         <li class="work" data-kind="client">
-          <a class="work-shot" href="https://quiet-squirrel-148a8d.netlify.app/" target="_blank" rel="noopener" aria-label="Open the Accu Tech Limited website preview"><img src="assets/works/accutech.jpg" alt="Accu Tech Limited homepage" width="1600" height="840" loading="lazy" decoding="async" /></a>
+          <a class="tilt" href="https://quiet-squirrel-148a8d.netlify.app/" target="_blank" rel="noopener" aria-label="Open Accu Tech Limited"><div class="tilt-in"><img src="assets/works/accutech.jpg" alt="Accu Tech Limited homepage: “Offshore teams that work like your own” beside a globe" width="1600" height="840" loading="lazy" decoding="async" /><span class="visit">Open preview<svg aria-hidden="true"><use href="#i-out"/></svg></span></div></a>
           <div class="work-top"><h3>Accu Tech Limited</h3><span class="where">Offshore teams, Bangladesh</span></div>
           <p>A multi-page site for an offshore staffing firm selling to the US, UK and Australia: a live time-zone hero, service pages, a legal-outsourcing page for law firms and a consultation booking flow.</p>
           <div class="work-foot"><span class="tag tag-soon">Launching soon</span><a class="link" href="https://quiet-squirrel-148a8d.netlify.app/" target="_blank" rel="noopener">View the preview</a></div>
         </li>
         <li class="work" data-kind="client">
-          <a class="work-shot" href="https://femmorah.shop/" target="_blank" rel="noopener" aria-label="Open the Femmorah website"><img src="assets/works/femmorah.jpg" alt="Femmorah homepage: “Soft elegance, distinctly Femmorah” over deep plum" width="1600" height="762" loading="lazy" decoding="async" /></a>
+          <a class="tilt" href="https://femmorah.shop/" target="_blank" rel="noopener" aria-label="Open Femmorah"><div class="tilt-in"><img src="assets/works/femmorah.jpg" alt="Femmorah homepage: “Soft elegance, distinctly Femmorah” over deep plum" width="1600" height="762" loading="lazy" decoding="async" /><span class="visit">Visit site<svg aria-hidden="true"><use href="#i-out"/></svg></span></div></a>
           <div class="work-top"><h3>Femmorah</h3><span class="where">Fashion store, Bangladesh</span></div>
           <p>A full fashion storefront built from scratch: product pages, cart, wishlist, coupons, COD and bKash checkout, an admin dashboard and an English / Bangla toggle.</p>
           <div class="work-foot"><span class="tag tag-live">Live</span><a class="link" href="https://femmorah.shop/" target="_blank" rel="noopener">femmorah.shop</a></div>
         </li>
         <li class="work" data-kind="client">
-          <a class="work-shot" href="https://www.emorah.shop/" target="_blank" rel="noopener" aria-label="Open the Emorah website"><img src="assets/works/emorah.jpg" alt="Emorah homepage" width="1600" height="753" loading="lazy" decoding="async" /></a>
+          <a class="tilt" href="https://www.emorah.shop/" target="_blank" rel="noopener" aria-label="Open Emorah"><div class="tilt-in"><img src="assets/works/emorah.jpg" alt="Emorah homepage: a perfume bottle on stone over maroon silk" width="1600" height="753" loading="lazy" decoding="async" /><span class="visit">Visit site<svg aria-hidden="true"><use href="#i-out"/></svg></span></div></a>
           <div class="work-top"><h3>Emorah</h3><span class="where">Fragrance store, Bangladesh</span></div>
           <p>A fragrance house with a maroon-silk hero, a scent-finder quiz, combo sets, wishlist and bag, a WhatsApp concierge, COD and bKash checkout and a Bangla toggle.</p>
           <div class="work-foot"><span class="tag tag-live">Live</span><a class="link" href="https://www.emorah.shop/" target="_blank" rel="noopener">emorah.shop</a></div>
         </li>
         <li class="work" data-kind="client">
-          <a class="work-shot" href="https://www.alhayatalsaeeda.com/" target="_blank" rel="noopener" aria-label="Open the Alhayat Alsaeeda website"><img src="assets/works/alhayat.jpg" alt="Alhayat Alsaeeda homepage" width="1600" height="754" loading="lazy" decoding="async" /></a>
+          <a class="tilt" href="https://www.alhayatalsaeeda.com/" target="_blank" rel="noopener" aria-label="Open Alhayat Alsaeeda"><div class="tilt-in"><img src="assets/works/alhayat.jpg" alt="Alhayat Alsaeeda homepage with fresh fruit" width="1600" height="754" loading="lazy" decoding="async" /><span class="visit">Visit site<svg aria-hidden="true"><use href="#i-out"/></svg></span></div></a>
           <div class="work-top"><h3>Alhayat Alsaeeda</h3><span class="where">Produce importer, Dubai, UAE</span></div>
           <p>A bilingual English / Arabic site for a fruit and vegetable importer at Al Aweer: Arabic-inspired pattern design, a 167-product catalogue and one-tap quote requests on WhatsApp.</p>
           <div class="work-foot"><span class="tag tag-live">Live</span><a class="link" href="https://www.alhayatalsaeeda.com/" target="_blank" rel="noopener">alhayatalsaeeda.com</a></div>
         </li>
         <li class="work" data-kind="client">
-          <a class="work-shot" href="https://www.srfreshexports.com/" target="_blank" rel="noopener" aria-label="Open the S.R Enterprise website"><img src="assets/works/srenterprise.jpg" alt="S.R Enterprise homepage" width="1600" height="755" loading="lazy" decoding="async" /></a>
+          <a class="tilt" href="https://www.srfreshexports.com/" target="_blank" rel="noopener" aria-label="Open S.R Enterprise"><div class="tilt-in"><img src="assets/works/srenterprise.jpg" alt="S.R Enterprise homepage" width="1600" height="755" loading="lazy" decoding="async" /><span class="visit">Visit site<svg aria-hidden="true"><use href="#i-out"/></svg></span></div></a>
           <div class="work-top"><h3>S.R Enterprise</h3><span class="where">Produce exporter, Chattogram</span></div>
           <p>A showcase site for a fresh-produce exporter serving Gulf importers: a live “shipping now” list, seasonal availability, quote requests, and an admin panel so the team manages products themselves.</p>
           <div class="work-foot"><span class="tag tag-live">Live</span><a class="link" href="https://www.srfreshexports.com/" target="_blank" rel="noopener">srfreshexports.com</a></div>
         </li>
         <li class="work" data-kind="client">
-          <a class="work-shot" href="https://www.msalamgir.com/" target="_blank" rel="noopener" aria-label="Open the M/S Alamgir website"><img src="assets/works/msalamgir.jpg" alt="M/S Alamgir homepage" width="1600" height="759" loading="lazy" decoding="async" /></a>
+          <a class="tilt" href="https://www.msalamgir.com/" target="_blank" rel="noopener" aria-label="Open M/S Alamgir"><div class="tilt-in"><img src="assets/works/msalamgir.jpg" alt="M/S Alamgir homepage" width="1600" height="759" loading="lazy" decoding="async" /><span class="visit">Visit site<svg aria-hidden="true"><use href="#i-out"/></svg></span></div></a>
           <div class="work-top"><h3>M/S Alamgir</h3><span class="where">Deed writer and surveyor, Chattogram</span></div>
           <p>A trust-first site for a licensed deed writer and land surveyor: a Bangla / English toggle, service-led structure, WhatsApp enquiries, a land-area converter and local SEO.</p>
           <div class="work-foot"><span class="tag tag-live">Live</span><a class="link" href="https://www.msalamgir.com/" target="_blank" rel="noopener">msalamgir.com</a></div>
         </li>
         <li class="work" data-kind="client">
-          <a class="work-shot" href="https://kingsautocomplex.netlify.app/" target="_blank" rel="noopener" aria-label="Open the King’s Auto Complex website"><img src="assets/works/kings.jpg" alt="King’s Auto Complex homepage: “We keep your machine alive”" width="1600" height="750" loading="lazy" decoding="async" /></a>
+          <a class="tilt" href="https://kingsautocomplex.netlify.app/" target="_blank" rel="noopener" aria-label="Open King’s Auto Complex"><div class="tilt-in"><img src="assets/works/kings.jpg" alt="King’s Auto Complex homepage: “We keep your machine alive”" width="1600" height="750" loading="lazy" decoding="async" /><span class="visit">Visit site<svg aria-hidden="true"><use href="#i-out"/></svg></span></div></a>
           <div class="work-top"><h3>King’s Auto Complex</h3><span class="where">Auto service, Chattogram</span></div>
           <p>A dark-and-gold landing site for an auto complex: showroom-grade imagery, clear service and package blocks, and one-tap calls to book.</p>
           <div class="work-foot"><span class="tag tag-live">Live</span><a class="link" href="https://kingsautocomplex.netlify.app/" target="_blank" rel="noopener">kingsautocomplex.netlify.app</a></div>
         </li>
         <li class="work" data-kind="client">
-          <a class="work-shot" href="https://ssbibd.netlify.app/" target="_blank" rel="noopener" aria-label="Open the Sagarika Ship Breaking website"><img src="assets/works/ssbi.jpg" alt="Sagarika Ship Breaking homepage" width="1600" height="755" loading="lazy" decoding="async" /></a>
+          <a class="tilt" href="https://ssbibd.netlify.app/" target="_blank" rel="noopener" aria-label="Open Sagarika Ship Breaking"><div class="tilt-in"><img src="assets/works/ssbi.jpg" alt="Sagarika Ship Breaking homepage" width="1600" height="755" loading="lazy" decoding="async" /><span class="visit">Visit site<svg aria-hidden="true"><use href="#i-out"/></svg></span></div></a>
           <div class="work-top"><h3>Sagarika Ship Breaking</h3><span class="where">Ship recycling, Sitakunda</span></div>
           <p>A corporate site for a ship-recycling yard: scroll storytelling, capacity figures, a compliance section, a yard gallery and a quote form for ship sellers and steel buyers.</p>
           <div class="work-foot"><span class="tag tag-live">Live</span><a class="link" href="https://ssbibd.netlify.app/" target="_blank" rel="noopener">ssbibd.netlify.app</a></div>
         </li>
         <li class="work" data-kind="concept">
-          <a class="work-shot" href="work/mile-zero/" target="_blank" rel="noopener" aria-label="Open the Mile Zero Motor Co. concept"><img src="assets/works/milezero.jpg" alt="Mile Zero Motor Co. concept: a black G-Wagon at night under “Lights on in Miami”" width="1600" height="840" loading="lazy" decoding="async" /></a>
+          <a class="tilt" href="work/mile-zero/" target="_blank" rel="noopener" aria-label="Open Mile Zero Motor Co."><div class="tilt-in"><img src="assets/works/milezero.jpg" alt="Mile Zero Motor Co. concept: a black G-Wagon at night under “Lights on in Miami”" width="1600" height="840" loading="lazy" decoding="async" /><span class="visit">Open concept<svg aria-hidden="true"><use href="#i-out"/></svg></span></div></a>
           <div class="work-top"><h3>Mile Zero Motor Co.</h3><span class="where">Dealership concept, Miami</span></div>
           <p>A premium dealership concept: a pinned, scroll-driven hero, a dial-style car finder, 19 vehicles, a finance calculator, trade-in estimates and test-drive booking.</p>
           <div class="work-foot"><span class="tag">Concept</span><a class="link" href="work/mile-zero/" target="_blank" rel="noopener">Open the concept</a></div>
         </li>
         <li class="work" data-kind="concept">
-          <a class="work-shot" href="work/xgen/" target="_blank" rel="noopener" aria-label="Open the XGen Group redesign concept"><img src="assets/works/xgen.jpg" alt="XGen Group redesign concept: a credit-operations console beside “Acquire. Onboard. Recover.”" width="1600" height="840" loading="lazy" decoding="async" /></a>
+          <a class="tilt" href="work/xgen/" target="_blank" rel="noopener" aria-label="Open XGen Group"><div class="tilt-in"><img src="assets/works/xgen.jpg" alt="XGen Group redesign concept: a credit-operations console beside “Acquire. Onboard. Recover.”" width="1600" height="840" loading="lazy" decoding="async" /><span class="visit">Open concept<svg aria-hidden="true"><use href="#i-out"/></svg></span></div></a>
           <div class="work-top"><h3>XGen Group</h3><span class="where">Fintech redesign concept, Melbourne</span></div>
           <p>A redesign concept with a live credit-ops console in the hero, a hands-on credit decision simulator, a nine-product overview and a validated demo-request form.</p>
           <div class="work-foot"><span class="tag">Concept</span><a class="link" href="work/xgen/" target="_blank" rel="noopener">Open the concept</a></div>
@@ -221,15 +260,67 @@
     </div>
   </section>
 
-  <!-- Services -->
-  <section class="band dark" id="services" aria-labelledby="services-h">
+  <!-- Reel -->
+  <section class="sec band" id="reel" aria-labelledby="reel-h">
+    <div class="wrap reel">
+      <div>
+        <h2 class="display display-l" id="reel-h" data-split>Our work in <span class="grad">14 seconds.</span></h2>
+        <p class="lede reveal">The reel we run on Instagram: the sites we’ve shipped, back to back. Turn the sound on.</p>
+        <ul class="reel-list reveal">
+          <li>Every site in it is live or a labelled concept</li>
+          <li>Designed, built and edited in-house</li>
+          <li>New launches go up on @aerovise.tech first</li>
+        </ul>
+        <div class="ctas reveal">
+          <a class="btn btn-main" href="https://www.instagram.com/aerovise.tech/" target="_blank" rel="noopener" data-magnet>Follow on Instagram</a>
+          <a class="btn btn-line" href="#contact" data-magnet>Start a project</a>
+        </div>
+      </div>
+      <div class="reel-wrap reveal">
+        <div class="phone">
+          <video id="reel-video" muted loop playsinline preload="none" poster="assets/media/reel-poster.jpg" data-src="assets/media/reel.mp4" aria-label="Aerovise reel: a montage of the websites we've built"></video>
+          <button class="sound" type="button" id="sound" aria-pressed="false"><svg aria-hidden="true"><use href="#i-mute"/></svg><span>Sound on</span></button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Live code -->
+  <section class="sec" id="lab" aria-labelledby="lab-h">
     <div class="wrap">
       <div class="sec-head">
-        <h2 class="display display-l" id="services-h">What we build</h2>
-        <p class="lede">Most clients start with a website, then add automation once it’s bringing in enquiries.</p>
+        <h2 class="display display-l" id="lab-h" data-split>No templates. <span class="grad">Just code.</span></h2>
+        <p class="lede reveal">Every Aerovise site is written by hand. Here’s a hero card coming together, one line at a time, the way your site would.</p>
+      </div>
+      <div class="lab reveal">
+        <div class="editor">
+          <div class="ed-bar"><i></i><i></i><i></i><span>hero.css</span></div>
+          <pre class="code" id="code" aria-hidden="true"></pre>
+        </div>
+        <div>
+          <div class="preview" aria-label="Live preview of the code">
+            <span class="pv-label">Live preview</span>
+            <div class="pv" id="pv">
+              <h4>Your brand, online.</h4>
+              <p>Bookings, products and reviews on one fast page.</p>
+              <span class="pb">Book now</span>
+            </div>
+          </div>
+          <div class="lab-steps" id="lab-steps" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Services -->
+  <section class="sec band" id="services" aria-labelledby="services-h">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2 class="display display-l" id="services-h" data-split>What we build</h2>
+        <p class="lede reveal">Most clients start with a website, then add automation once it’s bringing in enquiries.</p>
       </div>
       <div class="svc">
-        <div class="svc-card">
+        <div class="spot reveal">
           <h3>Websites</h3>
           <p>Bespoke sites, from a one-page landing site to a full online store. Fast on phones, easy to update, and set up for Google from day one.</p>
           <ul class="ticks">
@@ -241,7 +332,7 @@
           </ul>
           <p class="tools">Built with Next.js, React, Tailwind, GSAP and Supabase.</p>
         </div>
-        <div class="svc-card">
+        <div class="spot reveal" data-delay="120">
           <h3>AI automation</h3>
           <p>Workflows that answer customers, capture leads and move data between your tools, so the repetitive work runs itself.</p>
           <ul class="ticks">
@@ -254,44 +345,47 @@
         </div>
       </div>
       <div class="addons">
-        <div><b>Brand identity</b><span>Logo, palette and type system</span></div>
-        <div><b>SEO foundation</b><span>Schema, sitemap and performance</span></div>
-        <div><b>Maintenance</b><span>Monthly updates and support</span></div>
-        <div><b>Cold outreach</b><span>Lead lists and automated sequences</span></div>
+        <div class="spot reveal"><b>Brand identity</b><span>Logo, palette and type system</span></div>
+        <div class="spot reveal" data-delay="80"><b>SEO foundation</b><span>Schema, sitemap and performance</span></div>
+        <div class="spot reveal" data-delay="160"><b>Maintenance</b><span>Monthly updates and support</span></div>
+        <div class="spot reveal" data-delay="240"><b>Cold outreach</b><span>Lead lists and automated sequences</span></div>
       </div>
-      <div class="price">
+      <div class="price reveal">
         <p>Most websites land between <strong>$350 and $799</strong>. Stores and automation get a fixed quote after a short call.</p>
-        <a class="btn" href="#contact">Get a quote</a>
+        <a class="btn" href="#contact" data-magnet>Get a quote</a>
       </div>
     </div>
   </section>
 
   <!-- Process -->
-  <section class="band" id="process" aria-labelledby="process-h">
+  <section class="sec" id="process" aria-labelledby="process-h">
     <div class="wrap">
       <div class="sec-head">
-        <h2 class="display display-l" id="process-h">How a project runs</h2>
-        <p class="lede">Four steps and one fixed scope. You see real progress every few days.</p>
+        <h2 class="display display-l" id="process-h" data-split>How a project runs</h2>
+        <p class="lede reveal">Four steps and one fixed scope. You see real progress every few days.</p>
       </div>
-      <ol class="steps">
+      <div class="steps-wrap" id="steps">
+        <div class="track" aria-hidden="true"><i></i></div>
+        <ol class="steps">
         <li><span class="n">01</span><h3>Discovery</h3><span class="when">Day 1</span><p>A short call about your goals, customers and competitors. You leave with a clear scope and a fixed quote.</p></li>
         <li><span class="n">02</span><h3>Design</h3><span class="when">Week 1</span><p>Mockups of your key pages with real content. We revise together until it feels right.</p></li>
         <li><span class="n">03</span><h3>Build</h3><span class="when">Weeks 2–3</span><p>Production code with speed, accessibility, SEO and analytics built in from the start.</p></li>
         <li><span class="n">04</span><h3>Launch</h3><span class="when">Weeks 3–4</span><p>Domain, hosting, analytics and a clean handoff, plus a support window after go-live.</p></li>
-      </ol>
+        </ol>
+      </div>
     </div>
   </section>
 
   <!-- Studio -->
-  <section class="band alt" id="studio" aria-labelledby="studio-h">
+  <section class="sec alt" id="studio" aria-labelledby="studio-h">
     <div class="wrap">
       <div class="sec-head">
-        <h2 class="display display-l" id="studio-h">Two brothers. No middlemen.</h2>
-        <p class="lede">When you hire Aerovise, you work with the two people building your site. No account managers, no hand-offs.</p>
+        <h2 class="display display-l" id="studio-h" data-split>Two brothers. No middlemen.</h2>
+        <p class="lede reveal">When you hire Aerovise, you work with the two people building your site. No account managers, no hand-offs.</p>
       </div>
       <div class="team">
-        <article class="person">
-          <div class="ph"><img src="assets/img/saif.webp" alt="Portrait of Saif Alamgir" width="600" height="800" loading="lazy" decoding="async" /></div>
+        <article class="person reveal">
+          <div class="ph"><img src="assets/img/saif.webp" alt="Portrait of Saif Alamgir" width="800" height="1236" loading="lazy" decoding="async" /></div>
           <div class="bd">
             <p class="role">Founder, design and development</p>
             <h3>Saif Alamgir</h3>
@@ -299,7 +393,7 @@
             <div class="links"><a class="link" href="https://www.fiverr.com/s/kLPkjRb" target="_blank" rel="noopener">Fiverr</a><a class="link" href="https://www.instagram.com/aerovise.tech/" target="_blank" rel="noopener">Instagram</a></div>
           </div>
         </article>
-        <article class="person">
+        <article class="person reveal" data-delay="120">
           <div class="ph markph"><svg viewBox="0 0 244 430" aria-hidden="true"><use href="#logo"/></svg></div>
           <div class="bd">
             <p class="role">Co-founder, strategy and operations</p>
@@ -310,22 +404,22 @@
         </article>
       </div>
       <dl class="values">
-        <div><dt>Bespoke</dt><dd>Every project is designed from scratch. No templates.</dd></div>
-        <div><dt>Fast</dt><dd>Most launches take 2–4 weeks, not months.</dd></div>
-        <div><dt>Direct</dt><dd>You talk to the people building your site.</dd></div>
-        <div><dt>Honest</dt><dd>Clear scope, real timelines and regular updates.</dd></div>
+        <div class="reveal"><dt>Bespoke</dt><dd>Every project is designed from scratch. No templates.</dd></div>
+        <div class="reveal" data-delay="80"><dt>Fast</dt><dd>Most launches take 2–4 weeks, not months.</dd></div>
+        <div class="reveal" data-delay="160"><dt>Direct</dt><dd>You talk to the people building your site.</dd></div>
+        <div class="reveal" data-delay="240"><dt>Honest</dt><dd>Clear scope, real timelines and regular updates.</dd></div>
       </dl>
     </div>
   </section>
 
   <!-- FAQ -->
-  <section class="band" id="faq" aria-labelledby="faq-h">
+  <section class="sec" id="faq" aria-labelledby="faq-h">
     <div class="wrap faq">
       <div>
-        <h2 class="display display-l" id="faq-h">Questions, answered</h2>
-        <p class="lede" style="margin-top:20px">Anything else? Message us on <a class="link" data-wa href="#contact">WhatsApp</a> and you’ll hear back within a day.</p>
+        <h2 class="display display-l" id="faq-h" data-split>Questions, answered</h2>
+        <p class="lede reveal" style="margin-top:20px">Anything else? <a class="link" data-wa href="#contact">Message us on WhatsApp</a> and you’ll hear back within a day.</p>
       </div>
-      <div class="faq-list">
+      <div class="faq-list reveal">
         <details><summary>How long does a project take?<span class="pm" aria-hidden="true"></span></summary><p>Most marketing sites and landing pages launch in 2–4 weeks. E-commerce platforms usually take 4–6 weeks. AI automation projects vary by scope but are often live within 1–2 weeks.</p></details>
         <details><summary>What does a project cost?<span class="pm" aria-hidden="true"></span></summary><p>Most website projects fall between $350 and $799. Custom e-commerce and AI automation are scoped after a short discovery call, and you get a fixed quote before any work starts.</p></details>
         <details><summary>Do you work with international clients?<span class="pm" aria-hidden="true"></span></summary><p>Yes. We’re based in Chattogram, Bangladesh and work fully remotely with clients in the US, UK, UAE and beyond. Messages get a reply within 24 hours.</p></details>
@@ -338,50 +432,72 @@
   </section>
 
   <!-- Contact -->
-  <section class="band dark" id="contact" aria-labelledby="contact-h">
+  <section class="sec band" id="contact" aria-labelledby="contact-h">
     <div class="wrap contact">
       <div>
-        <h2 class="display display-l" id="contact-h">Tell us about your business.</h2>
-        <p class="lede">We’ll reply within 24 hours with next steps and a free discovery call.</p>
-        <div class="ctas">
-          <a class="btn btn-wa" data-wa href="#" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-wa"/></svg>Message us on WhatsApp</a>
-          <a class="btn btn-line" data-email href="mailto:aerovise9@gmail.com">Email us</a>
+        <h2 class="display display-l" id="contact-h" data-split>Tell us about <span class="grad">your business.</span></h2>
+        <p class="lede reveal">Send the brief and it lands straight in our inbox. We reply within 24 hours with next steps and a free discovery call.</p>
+        <div class="ctas reveal">
+          <a class="btn btn-wa" data-wa href="#" target="_blank" rel="noopener" data-magnet><svg aria-hidden="true"><use href="#i-wa"/></svg>Message us on WhatsApp</a>
+          <a class="btn btn-line" data-email href="mailto:aerovise9@gmail.com" data-magnet>Email us</a>
         </div>
-        <ul class="channels">
+        <ul class="channels reveal">
           <li><span>WhatsApp</span><a class="link" data-wa href="#" target="_blank" rel="noopener">+880 1978 897347</a></li>
           <li><span>Email</span><a class="link" data-email href="mailto:aerovise9@gmail.com">aerovise9@gmail.com</a></li>
           <li><span>Fiverr</span><a class="link" href="https://www.fiverr.com/s/996pQoe" target="_blank" rel="noopener">Order on Fiverr</a></li>
           <li><span>Instagram</span><a class="link" href="https://www.instagram.com/aerovise.tech/" target="_blank" rel="noopener">@aerovise.tech</a></li>
         </ul>
       </div>
-      <form class="form" id="brief" novalidate>
+      <form class="form reveal" id="brief" novalidate>
         <h3>Project brief</h3>
-        <p>Takes about a minute. It opens your email app with everything filled in.</p>
+        <p class="form-intro">Takes about a minute. Fields marked optional can be skipped.</p>
+        <input class="hp" type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true" />
         <div class="row">
           <div class="fld"><label for="f-name">Name</label><input id="f-name" name="name" autocomplete="name" placeholder="Jane Cooper" required /><div class="err" id="e-name" aria-live="polite"></div></div>
           <div class="fld"><label for="f-email">Email</label><input id="f-email" name="email" type="email" autocomplete="email" placeholder="jane@yourbusiness.com" required /><div class="err" id="e-email" aria-live="polite"></div></div>
         </div>
         <div class="row">
-          <div class="fld"><label for="f-type">I need</label><select id="f-type" name="type"><option>A new website</option><option>An online store</option><option>A redesign</option><option>AI automation</option><option>Website and automation</option><option>Not sure yet</option></select></div>
-          <div class="fld"><label for="f-budget">Budget</label><select id="f-budget" name="budget"><option>Under $350</option><option selected>$350 – $799</option><option>$800+</option><option>Let’s talk</option></select></div>
+          <div class="fld"><label for="f-biz">Business name (optional)</label><input id="f-biz" name="business" autocomplete="organization" placeholder="Cooper Hair Studio" /></div>
+          <div class="fld"><label for="f-phone">WhatsApp or phone (optional)</label><input id="f-phone" name="phone" type="tel" autocomplete="tel" placeholder="+1 555 010 2030" /></div>
         </div>
-        <div class="fld"><label for="f-site">Current website (optional)</label><input id="f-site" name="site" inputmode="url" placeholder="yourbusiness.com" /></div>
-        <div class="fld"><label for="f-msg">About the project</label><textarea id="f-msg" name="message" placeholder="What does your business do, and what should the new site help with?"></textarea></div>
+        <fieldset class="fld">
+          <legend>I need</legend>
+          <div class="chips">
+            <label><input type="radio" name="need" value="A new website" checked /><span>A new website</span></label>
+            <label><input type="radio" name="need" value="An online store" /><span>An online store</span></label>
+            <label><input type="radio" name="need" value="A redesign" /><span>A redesign</span></label>
+            <label><input type="radio" name="need" value="AI automation" /><span>AI automation</span></label>
+            <label><input type="radio" name="need" value="Not sure yet" /><span>Not sure yet</span></label>
+          </div>
+        </fieldset>
+        <div class="row">
+          <div class="fld"><label for="f-budget">Budget</label><select id="f-budget" name="budget"><option>Under $350</option><option selected>$350 – $799</option><option>$800 – $2,000</option><option>$2,000+</option><option>Let’s talk</option></select></div>
+          <div class="fld"><label for="f-time">Timeline</label><select id="f-time" name="timeline"><option>As soon as possible</option><option selected>Within a month</option><option>1–3 months</option><option>Just exploring</option></select></div>
+        </div>
+        <div class="fld"><label for="f-site">Current website (optional)</label><input id="f-site" name="website" inputmode="url" placeholder="yourbusiness.com" /></div>
+        <div class="fld"><label for="f-msg">About the project</label><textarea id="f-msg" name="message" placeholder="What does your business do, and what should the new site help with?" required></textarea><div class="err" id="e-msg" aria-live="polite"></div></div>
         <div class="form-foot">
-          <button class="btn btn-ink" type="submit">Open email</button>
-          <p id="brief-status" role="status" aria-live="polite">Prefer chat? <a class="link" data-wa href="#" target="_blank" rel="noopener">WhatsApp us</a>.</p>
+          <button class="btn btn-main" type="submit" id="send"><span class="spin" aria-hidden="true"></span><span class="lbl">Send brief</span></button>
+          <p>Goes straight to aerovise9@gmail.com. Prefer chat? <a class="link" data-wa href="#" target="_blank" rel="noopener">WhatsApp us</a>.</p>
+        </div>
+        <div class="form-error" id="form-error" role="alert"></div>
+        <div class="sent" id="sent" aria-live="polite">
+          <svg viewBox="0 0 76 76" aria-hidden="true"><circle cx="38" cy="38" r="30" fill="none" stroke="#8179DF" stroke-width="3"/><path d="m25 39 9 9 17-19" fill="none" stroke="#8179DF" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <h3>Brief sent</h3>
+          <p id="sent-msg">Thanks. It’s in our inbox, and we’ll reply within 24 hours.</p>
+          <button class="btn btn-line" type="button" id="again">Send another brief</button>
         </div>
       </form>
     </div>
   </section>
 </main>
 
-<footer class="ft">
+<footer class="ft" id="ft">
   <div class="wrap">
-    <p class="ft-big" aria-hidden="true">Aerovise<i>.</i></p>
+    <p class="ft-big" id="ft-big" aria-hidden="true">Aerovise<i>.</i></p>
     <div class="ft-grid">
       <div><p>Bespoke websites and AI automation for small businesses. Built by Saif and Sharafat Alamgir in Chattogram, Bangladesh.</p></div>
-      <div><h4>Explore</h4><ul><li><a href="#work">Work</a></li><li><a href="#services">Services</a></li><li><a href="#process">Process</a></li><li><a href="#studio">Studio</a></li><li><a href="#faq">FAQ</a></li></ul></div>
+      <div><h4>Explore</h4><ul><li><a href="#work">Work</a></li><li><a href="#reel">Reel</a></li><li><a href="#services">Services</a></li><li><a href="#process">Process</a></li><li><a href="#studio">Studio</a></li><li><a href="#faq">FAQ</a></li></ul></div>
       <div><h4>Connect</h4><ul><li><a data-wa href="#" target="_blank" rel="noopener">WhatsApp</a></li><li><a href="https://www.instagram.com/aerovise.tech/" target="_blank" rel="noopener">Instagram</a></li><li><a href="https://www.facebook.com/profile.php?id=61573357297036" target="_blank" rel="noopener">Facebook</a></li><li><a href="https://www.fiverr.com/s/kLPkjRb" target="_blank" rel="noopener">Fiverr</a></li></ul></div>
       <div><h4>Studio time</h4><p>Chattogram, Bangladesh<br /><span id="local-time">—</span></p></div>
     </div>
@@ -391,6 +507,6 @@
 
 <a class="wa-float" id="wa-float" data-wa href="#" target="_blank" rel="noopener" aria-label="Message Aerovise on WhatsApp"><svg aria-hidden="true"><use href="#i-wa"/></svg></a>
 
-<script src="assets/js/site.js?v=6.0" defer></script>
+<script src="assets/js/site.js?v=7.0" defer></script>
 </body>
 </html>
