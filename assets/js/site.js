@@ -117,6 +117,10 @@
             o.appendChild(i); frag.appendChild(o);
           });
           ch.replaceWith(frag);
+        } else if (ch.nodeType === 1 && ch.hasAttribute('data-rot')) {
+          const o = document.createElement('span'); o.className = 'sw';
+          const i = document.createElement('span'); i.style.transitionDelay = (n++ * 55) + 'ms';
+          ch.replaceWith(o); i.appendChild(ch); o.appendChild(i);
         } else if (ch.nodeType === 1) {
           const g = grad || ch.classList.contains('grad');
           if (ch.classList.contains('grad')) ch.classList.remove('grad');
@@ -136,6 +140,31 @@
     [...$$('[data-split]'), ...revealEls].forEach((el) => rio.observe(el));
   } else {
     [...$$('[data-split]'), ...revealEls].forEach((el) => el.classList.add('in'));
+  }
+
+  /* ---------- Rotating word in the hero ---------- */
+  const rot = $('[data-rot]');
+  if (rot && !reduce) {
+    const words = rot.dataset.rot.split(',');
+    let idx = 0, cur = $('.rot-w', rot);
+    const start = () => {
+      rot.style.width = cur.getBoundingClientRect().width + 'px';
+      rot.style.height = rot.getBoundingClientRect().height + 'px';
+      rot.classList.add('live');
+      setInterval(() => {
+        if (document.hidden) return;
+        idx = (idx + 1) % words.length;
+        const nx = document.createElement('span');
+        nx.className = 'rot-w grad enter'; nx.textContent = words[idx];
+        rot.appendChild(nx);
+        rot.style.width = nx.getBoundingClientRect().width + 'px';
+        nx.getBoundingClientRect();
+        cur.classList.add('leave'); nx.classList.remove('enter');
+        const old = cur; cur = nx;
+        setTimeout(() => old.remove(), 800);
+      }, 2300);
+    };
+    (document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve()).then(() => setTimeout(start, 1400));
   }
 
   /* ---------- Magnetic buttons ---------- */
@@ -399,7 +428,7 @@
     const ctx = cv.getContext('2d');
     const tagEls = $$('#tags span');
     const small = innerWidth < 760;
-    const N = small ? 1100 : 2400;
+    const N = small ? 1700 : 2400;
     const TOP = [[122, 0], [0, 217], [122, 180], [244, 217]];
     const BOT = [[0, 217], [122, 180], [244, 217], [122, 430]];
     const inPoly = (x, y, p) => { let c = false; for (let i = 0, j = p.length - 1; i < p.length; j = i++) { const [xi, yi] = p[i], [xj, yj] = p[j]; if ((yi > y) !== (yj > y) && x < (xj - xi) * (y - yi) / (yj - yi) + xi) c = !c; } return c; };
@@ -436,7 +465,7 @@
       DPR = Math.min(devicePixelRatio || 1, 2);
       W = r.width; H = r.height;
       cv.width = Math.round(W * DPR); cv.height = Math.round(H * DPR);
-      scale = Math.min(W, H) / 430 * (small ? 0.72 : 0.8);
+      scale = Math.min(W, H) / 430 * (small ? 0.9 : 0.8);
       draw(performance.now(), true);
     };
 
@@ -458,8 +487,10 @@
     stage.addEventListener('pointerdown', (e) => { dragging = true; moved = 0; lastX = e.clientX; stage.classList.add('drag'); if (e.pointerType === 'mouse') stage.setPointerCapture(e.pointerId); });
     stage.addEventListener('pointermove', (e) => {
       const r = stage.getBoundingClientRect();
-      mx = e.clientX - r.left; my = e.clientY - r.top;
-      tRotX = 0.12 + ((my / r.height) - 0.5) * 0.5;
+      if (e.pointerType === 'mouse') {
+        mx = e.clientX - r.left; my = e.clientY - r.top;
+        tRotX = 0.12 + ((my / r.height) - 0.5) * 0.5;
+      }
       if (dragging) { const dx = e.clientX - lastX; lastX = e.clientX; moved += Math.abs(dx); rotY += dx * 0.008; vel = dx * 0.0012; }
     });
     const end = () => { if (dragging && moved < 6) scatter(); dragging = false; stage.classList.remove('drag'); };
@@ -467,7 +498,9 @@
     stage.addEventListener('pointercancel', () => { dragging = false; stage.classList.remove('drag'); });
     stage.addEventListener('pointerleave', () => { mx = my = -9999; tRotX = 0.12; if (dragging) end(); });
 
-    const tags = tagEls.map((el, i) => ({ el, a: (i / tagEls.length) * Math.PI * 2, y: (i % 2 ? 1 : -1) * (40 + (i * 37) % 120), r: 215 + (i % 3) * 26 }));
+    if (small) tagEls.slice(6).forEach((el) => (el.style.display = 'none'));
+    const tagUse = small ? tagEls.slice(0, 6) : tagEls;
+    const tags = tagUse.map((el, i) => ({ el, a: (i / tagUse.length) * Math.PI * 2, y: (i % 2 ? 1 : -1) * (small ? 36 + (i * 41) % 96 : 40 + (i * 37) % 120), r: small ? 205 + (i % 3) * 14 : 215 + (i % 3) * 26 }));
     const buckets = Array.from({ length: 9 }, () => []);
     let visibleHero = true, raf = 0;
 
@@ -500,7 +533,7 @@
         px += p.ox; py += p.oy;
         const depth = clamp((Z + 240) / 480, 0, 1); // 0 near, 1 far
         const lvl = Math.min(2, (depth * 3) | 0);
-        buckets[p.g * 3 + lvl].push(px, py, (p.edge ? 2.6 : p.ring ? 1.7 : 1.9) * (1.25 - depth * 0.6) * DPR * (small ? 0.9 : 1));
+        buckets[p.g * 3 + lvl].push(px, py, (p.edge ? 2.6 : p.ring ? 1.7 : 1.9) * (1.25 - depth * 0.6) * DPR * (small ? 1.1 : 1));
       }
       ctx.setTransform(1, 0, 0, 1, 0, 0);
       ctx.clearRect(0, 0, cv.width, cv.height);
@@ -523,7 +556,7 @@
         const s = f / (f + Z * scale) * scale;
         const depth = clamp((Z + 240) / 480, 0, 1);
         tg.el.style.transform = `translate3d(${(ox + X * s).toFixed(1)}px, ${(oy + Y * s).toFixed(1)}px, 0) translate(-50%, -50%) scale(${(1.08 - depth * 0.3).toFixed(3)})`;
-        tg.el.style.opacity = (1 - depth * 0.75).toFixed(2);
+        tg.el.style.opacity = ((1 - depth * 0.75) * (small ? 0.9 : 1)).toFixed(2);
         tg.el.style.zIndex = depth < 0.5 ? 2 : 0;
       }
     }
