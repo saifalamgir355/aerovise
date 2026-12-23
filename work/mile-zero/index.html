@@ -1,0 +1,583 @@
+<title>Mile Zero Motor Co. — concept by Aerovise</title>
+<meta name="robots" content="noindex">
+<link rel="artifact-thumbnail" href="thumb.jpg">
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="Pre-owned luxury and exotic cars in the Miami Design District. Every car inspected across 187 points and shipped to all 48 contiguous states.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300..700&display=swap">
+<link rel="preload" as="image" href="assets/hero/front-off.jpg">
+<style>
+/* Layout: a night drive. Full-bleed photography pinned under the scroll, then quiet black sections
+   where the tools sit on graphite panels. One family (Inter Tight), white type, no accent colour
+   except the warm headlight tone used for live states. */
+:root{
+  --black:#060607;
+  --night:#0b0c0e;
+  --panel:#121316;
+  --panel2:#17191d;
+  --line:rgba(255,255,255,.09);
+  --line2:rgba(255,255,255,.16);
+  --white:#f3f1ec;
+  --mute:#8b8d93;
+  --dim:#5d6066;
+  --lamp:#f2d9a6;      /* warm LED, used sparingly */
+  --go:#6fcf97;
+  --stop:#e5533d;
+  --f:"Inter Tight","Helvetica Neue",Arial,sans-serif;
+  --pad:clamp(20px,4.2vw,72px);
+  color-scheme:dark;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{background:var(--black)}
+body{margin:0;background:var(--black);color:var(--white);font-family:var(--f);font-size:16px;line-height:1.55;-webkit-font-smoothing:antialiased;overflow-x:hidden;font-feature-settings:"ss01","cv11"}
+img{max-width:100%;display:block}
+a{color:inherit}
+button,input,select{font:inherit;color:inherit}
+:focus-visible{outline:1.5px solid var(--white);outline-offset:3px}
+::selection{background:var(--white);color:var(--black)}
+.wrap{padding-left:max(var(--pad),env(safe-area-inset-left,0px));padding-right:max(var(--pad),env(safe-area-inset-right,0px))}
+.tab{font-variant-numeric:tabular-nums}
+h1,h2,h3{margin:0;font-weight:500;letter-spacing:-.035em;line-height:.98;text-wrap:balance}
+.lab{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--mute);font-weight:500}
+.lede{color:rgba(243,241,236,.66);font-size:clamp(15px,1.15vw,17px);line-height:1.6;max-width:460px;margin:0}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;height:50px;padding:0 24px;border-radius:999px;border:1px solid transparent;text-decoration:none;font-weight:500;font-size:15px;letter-spacing:-.005em;cursor:pointer;transition:background .3s,color .3s,border-color .3s;white-space:nowrap}
+.btn-w{background:var(--white);color:var(--black)}
+.btn-w:hover{background:#fff}
+.btn-o{border-color:var(--line2);color:var(--white);background:transparent}
+.btn-o:hover{border-color:var(--white)}
+.btn svg{width:14px;height:14px}
+
+/* loader */
+#loader{position:fixed;inset:0;z-index:100;background:var(--black);display:grid;place-items:center;transition:opacity .9s ease .1s,visibility .9s}
+#loader.done{opacity:0;visibility:hidden}
+.ld{display:grid;gap:14px;justify-items:center}
+.ld-mark{font-size:13px;letter-spacing:.42em;font-weight:500;padding-left:.42em}
+.ld-bar{width:140px;height:1px;background:var(--line2);overflow:hidden}
+.ld-bar i{display:block;height:100%;width:100%;background:var(--white);transform:scaleX(0);transform-origin:left;transition:transform .4s}
+
+/* nav */
+.nav{position:fixed;top:0;left:0;right:0;z-index:50;padding-top:env(safe-area-inset-top,0px);transition:background .5s,transform .5s,border-color .5s;border-bottom:1px solid transparent}
+.nav.solid{background:rgba(6,6,7,.86);border-bottom-color:var(--line)}
+.nav.hide{transform:translateY(-100%)}
+.nav-in{display:flex;align-items:center;gap:34px;height:76px}
+.brand{text-decoration:none;margin-right:auto;display:flex;flex-direction:column;gap:3px}
+.brand b{font-size:15px;letter-spacing:.38em;font-weight:600}
+.brand span{font-size:10px;letter-spacing:.34em;color:var(--mute)}
+.links{display:flex;gap:30px;list-style:none;margin:0;padding:0}
+.links a{text-decoration:none;font-size:14px;color:rgba(243,241,236,.72);transition:color .25s}
+.links a:hover{color:var(--white)}
+.nav .btn{height:40px;padding:0 18px;font-size:14px}
+.burger{display:none;width:42px;height:42px;border-radius:50%;border:1px solid var(--line2);background:none;cursor:pointer;place-items:center}
+@media (max-width:980px){.links{display:none}.burger{display:grid}}
+@media (max-width:520px){.nav .btn{display:none}}
+.menu{position:fixed;inset:0;z-index:49;background:var(--black);padding:120px var(--pad) 40px;display:flex;flex-direction:column;transform:translateY(-100%);transition:transform .6s cubic-bezier(.7,0,.2,1)}
+.menu.open{transform:none}
+.menu a{font-size:40px;letter-spacing:-.03em;text-decoration:none;padding:10px 0;border-bottom:1px solid var(--line)}
+
+/* ===== HERO: pinned photographic sequence ===== */
+.hero{position:relative;height:420vh}
+.stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;background:var(--black);contain:strict}
+.shot{position:absolute;inset:0;overflow:hidden}
+.shot img{position:absolute;left:0;top:0;max-width:none;transform-origin:0 0;will-change:transform;user-select:none;-webkit-user-drag:none}
+.shot .on{opacity:0;will-change:opacity}
+#s2{clip-path:circle(0px at 50% 50%);will-change:clip-path}
+.glow{position:absolute;left:0;top:0;width:340px;height:340px;margin:-170px 0 0 -170px;border-radius:50%;background:radial-gradient(circle,rgba(255,244,220,.55),rgba(255,236,200,.12) 35%,transparent 68%);mix-blend-mode:screen;opacity:0;pointer-events:none;will-change:transform,opacity}
+.vig{position:absolute;inset:0;pointer-events:none;background:
+  linear-gradient(to top,rgba(6,6,7,.92) 0%,rgba(6,6,7,.35) 30%,transparent 55%),
+  linear-gradient(to bottom,rgba(6,6,7,.55),transparent 22%),
+  radial-gradient(130% 100% at 50% 50%,transparent 55%,rgba(0,0,0,.45))}
+.scrimL{position:absolute;inset:0;pointer-events:none;opacity:0;background:linear-gradient(to right,rgba(6,6,7,.82),rgba(6,6,7,.5) 34%,transparent 62%);will-change:opacity}
+@media (max-width:760px){.scrimL{background:linear-gradient(to top,rgba(6,6,7,.9),rgba(6,6,7,.4) 50%,transparent 75%)}}
+.dark{position:absolute;inset:0;background:var(--black);opacity:0;pointer-events:none;will-change:opacity}
+
+.hc{position:absolute;z-index:3;left:max(var(--pad),env(safe-area-inset-left,0px));right:max(var(--pad),env(safe-area-inset-right,0px));bottom:clamp(40px,9vh,110px);will-change:transform,opacity}
+.hc .lab{display:flex;align-items:center;gap:10px;margin-bottom:22px}
+.hc .lab i{width:6px;height:6px;border-radius:50%;background:var(--go)}
+.hc h1{font-size:clamp(48px,8.4vw,150px);font-weight:400;max-width:12ch}
+.hc .row{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:28px;margin-top:30px}
+.hc .cta{display:flex;gap:10px;flex-wrap:wrap}
+.split{display:block;overflow:hidden;padding-bottom:.08em;margin-bottom:-.08em}
+.split>span{display:inline-block;will-change:transform}
+
+.chapter{position:absolute;z-index:3;left:max(var(--pad),env(safe-area-inset-left,0px));top:50%;transform:translateY(-50%);max-width:min(520px,80vw);will-change:transform,opacity;opacity:0}
+.chapter h2{font-size:clamp(40px,5.6vw,96px);font-weight:400}
+.chapter p{margin:22px 0 0}
+.spec{position:absolute;z-index:4;left:0;top:0;pointer-events:none;opacity:0;will-change:transform,opacity}
+.spec .dot{position:absolute;left:-5px;top:-5px;width:10px;height:10px;border-radius:50%;background:var(--white);box-shadow:0 0 0 6px rgba(243,241,236,.14)}
+.spec .ln{position:absolute;left:0;top:0;height:1px;width:90px;background:linear-gradient(to right,var(--white),rgba(243,241,236,.2));transform-origin:0 0}
+.spec .tx{position:absolute;left:104px;top:-30px;white-space:nowrap}
+.spec.l .ln{transform:scaleX(-1)}
+.spec.l .tx{left:auto;right:104px;text-align:right}
+.spec b{display:block;font-size:clamp(24px,2.4vw,38px);font-weight:400;letter-spacing:-.03em;line-height:1}
+.spec span{display:block;margin-top:8px;font-size:13px;color:rgba(243,241,236,.7)}
+
+.buy{position:absolute;z-index:5;right:max(var(--pad),env(safe-area-inset-right,0px));bottom:clamp(36px,8vh,96px);width:min(420px,calc(100vw - 32px));opacity:0;pointer-events:none;will-change:transform,opacity}
+.buy.live{pointer-events:auto}
+.buy .lab{margin-bottom:12px}
+.buy h3{font-size:30px;font-weight:400}
+.buy .meta{color:var(--mute);font-size:14px;margin:8px 0 22px}
+.buy .px{display:flex;justify-content:space-between;align-items:flex-end;border-top:1px solid var(--line2);padding-top:18px;margin-bottom:22px}
+.buy .px strong{font-size:40px;font-weight:400;letter-spacing:-.04em;line-height:1}
+.buy .px span{font-size:13px;color:var(--mute);text-align:right}
+.buy .px span b{display:block;color:var(--white);font-size:17px;font-weight:500}
+.buy .cta{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.prog{position:absolute;z-index:4;right:max(var(--pad),env(safe-area-inset-right,0px));top:50%;transform:translateY(-50%);display:grid;gap:14px;list-style:none;margin:0;padding:0}
+.prog li{display:flex;align-items:center;justify-content:flex-end;gap:12px;font-size:12px;color:rgba(243,241,236,.35);transition:color .5s}
+.prog li::after{content:"";width:18px;height:1px;background:currentColor;transition:width .5s}
+.prog li.on{color:var(--white)}
+.prog li.on::after{width:40px}
+.cue{position:absolute;z-index:3;left:50%;bottom:24px;transform:translateX(-50%);width:1px;height:46px;background:var(--line2);overflow:hidden}
+.cue::after{content:"";position:absolute;left:0;top:0;width:1px;height:46px;background:var(--white);animation:cue 2.2s cubic-bezier(.6,0,.3,1) infinite}
+@keyframes cue{0%{transform:translateY(-100%)}60%,100%{transform:translateY(100%)}}
+@media (max-width:760px){
+  .hero{height:380vh}
+  .prog{display:none}
+  .chapter{top:auto;bottom:110px;transform:none}
+  .spec .tx{display:none}
+  .buy{left:var(--pad);right:var(--pad);width:auto}
+}
+
+/* ===== sections ===== */
+.sec{padding-block:clamp(96px,12vw,170px);position:relative}
+.sec + .sec{border-top:1px solid var(--line)}
+.head{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,.7fr);gap:clamp(24px,5vw,90px);align-items:end;margin-bottom:clamp(44px,6vw,80px)}
+.head h2{font-size:clamp(40px,5.8vw,92px);font-weight:400}
+.head .lab{margin-bottom:22px}
+@media (max-width:860px){.head{grid-template-columns:minmax(0,1fr)}}
+
+/* arrivals: horizontal drive-by */
+.hz{position:relative}
+.hz-stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
+.hz-head{position:absolute;top:clamp(100px,15vh,150px);left:max(var(--pad),env(safe-area-inset-left,0px));right:max(var(--pad),env(safe-area-inset-right,0px));display:flex;justify-content:space-between;align-items:flex-end;gap:24px}
+.hz-head h2{font-size:clamp(36px,4.6vw,74px);font-weight:400}
+.hz-head .count{font-size:13px;color:var(--mute)}
+.hz-floor{position:absolute;left:0;right:0;bottom:0;top:62%;background:linear-gradient(to bottom,#101114,#060607 75%);border-top:1px solid var(--line)}
+.hz-track{position:absolute;left:0;top:calc(62% - 33vh);display:flex;gap:7vw;padding-left:max(var(--pad),env(safe-area-inset-left,0px));padding-right:14vw;will-change:transform}
+.hz-item{flex:none;width:min(58vw,940px)}
+.hz-car{height:37vh;display:flex;align-items:flex-end;justify-content:center;position:relative}
+.hz-car::before{content:"";position:absolute;left:0;right:0;bottom:-6vh;height:22vh;background:radial-gradient(50% 40% at 50% 60%,rgba(255,248,236,.12),transparent 70%);pointer-events:none}
+.hz-car img{position:relative;width:auto;max-height:100%;max-width:100%;will-change:transform}
+.hz-meta{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;margin-top:6vh;flex-wrap:wrap}
+.hz-meta small{display:block;font-size:13px;color:var(--mute);margin-bottom:6px}
+.hz-meta h3{font-size:clamp(20px,1.9vw,30px);font-weight:400;letter-spacing:-.025em}
+.hz-meta .r{display:flex;align-items:center;gap:16px}
+.hz-meta .pr{font-size:clamp(20px,1.9vw,30px);letter-spacing:-.03em}
+.hz-meta .btn{height:42px}
+@media (max-width:760px){.hz-item{width:84vw}.hz-track{gap:10vw;top:calc(60% - 22vh)}.hz-car{height:24vh}.hz-floor{top:60%}.hz-head{flex-direction:column;align-items:flex-start;gap:10px}}
+
+/* combination lock finder */
+.lock{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(30px,5vw,90px);align-items:center}
+@media (max-width:980px){.lock{grid-template-columns:minmax(0,1fr)}}
+.dialwrap{position:relative;width:min(600px,100%);aspect-ratio:1;margin-inline:auto;touch-action:none}
+.dialwrap svg{width:100%;height:100%;overflow:visible;display:block}
+.ring{cursor:grab;transition:transform .7s cubic-bezier(.2,.9,.25,1);transform-origin:300px 300px}
+.ring.drag{transition:none;cursor:grabbing}
+.ring text{fill:rgba(243,241,236,.5);font-family:var(--f);font-size:16px;letter-spacing:.02em;transition:fill .4s;pointer-events:none}
+.ring text.sel{fill:var(--white)}
+.ring .tick{stroke:rgba(243,241,236,.16);stroke-width:1}
+.ring .tick.maj{stroke:rgba(243,241,236,.4)}
+.ring .band{fill:none}
+.ring:nth-of-type(1) .band{stroke:#111216}.ring:nth-of-type(2) .band{stroke:#0d0e10}.ring:nth-of-type(3) .band{stroke:#141518}
+.ring:focus-visible{outline:none}
+.ring:focus-visible .band{stroke:#1d1f23}
+.hub{stroke:rgba(255,255,255,.1)}
+.notch{fill:var(--white)}
+.dial-out{text-anchor:middle;font-family:var(--f)}
+.ctrl{display:grid;gap:14px}
+.ctrl .r{display:grid;grid-template-columns:110px minmax(0,1fr) auto;align-items:center;gap:14px;padding:16px 0;border-bottom:1px solid var(--line)}
+.ctrl .r span{font-size:13px;color:var(--mute)}
+.ctrl .r b{font-weight:400;font-size:22px;letter-spacing:-.02em}
+.step{display:flex;gap:6px}
+.step button{width:38px;height:38px;border-radius:50%;border:1px solid var(--line2);background:none;cursor:pointer;display:grid;place-items:center;transition:border-color .2s}
+.step button:hover{border-color:var(--white)}
+.pull{margin-top:30px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:20px;align-items:center;padding:22px;border-radius:16px;background:var(--panel);border:1px solid var(--line);min-height:150px}
+.pull img{width:100%;max-width:300px}
+.pull .who{font-size:13px;color:var(--mute)}
+.pull h3{font-size:24px;font-weight:400;margin:6px 0}
+.pull .m{font-size:14px;color:rgba(243,241,236,.7)}
+.pull .btn{margin-top:14px;height:42px}
+.pull .ph{grid-row:span 1}
+@media (max-width:560px){.pull{grid-template-columns:minmax(0,1fr)}}
+
+/* inventory */
+.bar{display:flex;flex-wrap:wrap;gap:14px 24px;align-items:center;justify-content:space-between;margin-bottom:30px}
+.seg{display:flex;flex-wrap:wrap;gap:4px;padding:4px;border-radius:999px;border:1px solid var(--line)}
+.seg label{position:relative}
+.seg input{position:absolute;inset:0;opacity:0;margin:0;cursor:pointer}
+.seg span{display:inline-flex;align-items:center;height:36px;padding:0 16px;border-radius:999px;font-size:14px;color:var(--mute);transition:background .3s,color .3s}
+.seg input:checked+span{background:var(--white);color:var(--black)}
+.seg input:focus-visible+span{outline:1.5px solid var(--white);outline-offset:2px}
+select.sel{height:46px;border-radius:999px;border:1px solid var(--line2);background:transparent;padding:0 40px 0 18px;font-size:14px;-webkit-appearance:none;appearance:none;background-image:linear-gradient(45deg,transparent 50%,var(--white) 50%),linear-gradient(135deg,var(--white) 50%,transparent 50%);background-position:calc(100% - 22px) 20px,calc(100% - 17px) 20px;background-size:5px 5px;background-repeat:no-repeat}
+select.sel option{background:var(--panel);color:var(--white)}
+.count{font-size:14px;color:var(--mute)}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2px;background:var(--line);border:1px solid var(--line)}
+@media (max-width:1100px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:640px){.grid{grid-template-columns:minmax(0,1fr)}}
+.card{position:relative;display:flex;flex-direction:column;background:var(--night);text-decoration:none;color:var(--white);overflow:hidden;cursor:pointer}
+.card .ph{position:relative;aspect-ratio:16/10;overflow:hidden;background:radial-gradient(58% 30% at 50% 80%,rgba(255,250,240,.13),transparent 70%),radial-gradient(90% 70% at 50% 20%,#1a1b1f 0%,transparent 70%),linear-gradient(to bottom,#0d0e11 0%,#111215 60%,#0c0d0f 100%)}
+.card .ph::before{content:"";position:absolute;inset:0;background:radial-gradient(120% 90% at 50% 50%,transparent 55%,rgba(0,0,0,.45));pointer-events:none;z-index:1}
+.card .ph img{position:absolute;left:8%;right:8%;bottom:9%;width:84%;max-height:80%;object-fit:contain;object-position:50% 100%;transition:transform 1s cubic-bezier(.2,.8,.2,1);transform-origin:50% 100%}
+.card:hover .ph img{transform:scale(1.035)}
+.card.feat{grid-column:span 2}
+.card.feat .ph{aspect-ratio:auto;flex:1;min-height:340px}
+.card.feat .ph img{left:0;right:0;bottom:0;width:100%;height:100%;max-height:none;object-fit:cover;object-position:60% 60%}
+@media (max-width:640px){.card.feat{grid-column:auto}.card.feat .ph{min-height:260px}}
+.card .tags{position:absolute;left:18px;top:18px;display:flex;gap:6px;z-index:2}
+.tag{font-size:12px;padding:5px 10px;border-radius:999px;border:1px solid var(--line2);color:rgba(243,241,236,.85);background:rgba(6,6,7,.4)}
+.tag.new{background:var(--white);color:var(--black);border-color:var(--white)}
+.card .bd{padding:20px 22px 24px;display:grid;gap:4px}
+.card .yr{font-size:13px;color:var(--mute)}
+.card h3{font-size:22px;font-weight:400;letter-spacing:-.025em;line-height:1.15}
+.card .sp{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:13px;color:var(--mute);margin-top:4px}
+.card .ft{display:flex;justify-content:space-between;align-items:flex-end;margin-top:16px}
+.card .price{font-size:24px;letter-spacing:-.03em}
+.card .mo{font-size:13px;color:var(--mute)}
+.card .mo b{color:var(--white);font-weight:500}
+.empty{grid-column:1/-1;padding:70px 20px;text-align:center;color:var(--mute);background:var(--night)}
+
+/* compare */
+.cmp{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:2px;background:var(--line);border:1px solid var(--line)}
+.cmp-car{background:var(--night);padding:20px;min-width:0}
+.cmp-car select{width:100%}
+.cmp-car .ph{margin-top:16px;aspect-ratio:16/8;display:grid;place-items:end center;overflow:hidden;background:radial-gradient(58% 30% at 50% 82%,rgba(255,250,240,.12),transparent 70%),linear-gradient(to bottom,#0d0e11,#111215 60%,#0c0d0f)}
+.cmp-car .ph img{width:82%;max-height:88%;object-fit:contain;margin-bottom:4%}
+.rows{grid-column:1/-1;background:var(--night);padding:6px 20px 24px}
+.crow{display:grid;grid-template-columns:minmax(0,1fr) 140px minmax(0,1fr);align-items:center;gap:20px;padding:15px 0;border-bottom:1px solid var(--line)}
+.crow .k{text-align:center;font-size:12px;color:var(--mute);letter-spacing:.1em;text-transform:uppercase}
+.cs{display:flex;align-items:center;gap:14px;min-width:0}
+.cs.a{flex-direction:row-reverse}
+.cs .v{font-size:17px;white-space:nowrap;min-width:96px;color:rgba(243,241,236,.6)}
+.cs.a .v{text-align:right}
+.cs .b{flex:1;height:2px;background:rgba(255,255,255,.07);display:flex}
+.cs.a .b{justify-content:flex-end}
+.cs .b i{display:block;height:100%;background:rgba(243,241,236,.35);transition:width 1s cubic-bezier(.2,.8,.2,1)}
+.cs.win .v{color:var(--white)}
+.cs.win .b i{background:var(--white)}
+.verdict{font-size:16px;color:rgba(243,241,236,.75);margin:22px 0 0;max-width:760px}
+@media (max-width:640px){.crow{grid-template-columns:minmax(0,1fr) 64px minmax(0,1fr);gap:8px}.cs .b{display:none}.cs .v{min-width:0;font-size:14px}.crow .k{font-size:10px}}
+
+/* finance */
+.fin{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,440px);gap:clamp(30px,5vw,80px);align-items:start}
+@media (max-width:980px){.fin{grid-template-columns:minmax(0,1fr)}}
+.form{display:grid;gap:30px}
+.fld{display:grid;gap:12px;min-width:0}
+.fld .lb{display:flex;justify-content:space-between;gap:12px;font-size:14px;color:var(--mute)}
+.fld .lb output{color:var(--white)}
+.in{height:52px;border-radius:12px;border:1px solid var(--line2);background:var(--night);padding:0 16px;font-size:15px;width:100%}
+select.in{-webkit-appearance:none;appearance:none;background-image:linear-gradient(45deg,transparent 50%,var(--white) 50%),linear-gradient(135deg,var(--white) 50%,transparent 50%);background-position:calc(100% - 22px) 23px,calc(100% - 17px) 23px;background-size:5px 5px;background-repeat:no-repeat}
+select.in option{background:var(--panel)}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:28px;background:transparent;cursor:pointer}
+input[type=range]::-webkit-slider-runnable-track{height:2px;background:linear-gradient(to right,var(--white) var(--fill,50%),rgba(255,255,255,.12) var(--fill,50%))}
+input[type=range]::-moz-range-track{height:2px;background:rgba(255,255,255,.12)}
+input[type=range]::-moz-range-progress{height:2px;background:var(--white)}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:18px;height:18px;margin-top:-8px;border-radius:50%;background:var(--white);box-shadow:0 0 0 6px rgba(243,241,236,.12)}
+input[type=range]::-moz-range-thumb{width:18px;height:18px;border:0;border-radius:50%;background:var(--white)}
+.out{position:sticky;top:110px;border-radius:20px;background:var(--panel);border:1px solid var(--line);padding:clamp(22px,3vw,34px)}
+.out .per{display:flex;align-items:center;gap:12px;margin:14px 0 6px}
+.out .per small{font-size:15px;color:var(--mute)}
+.out dl{margin:24px 0;display:grid;grid-template-columns:1fr auto;gap:10px 16px;font-size:14px}
+.out dt{color:var(--mute)}
+.out dd{margin:0;text-align:right}
+.out dl hr{grid-column:1/-1;border:0;border-top:1px solid var(--line);margin:4px 0}
+.fine{font-size:12px;color:var(--dim);line-height:1.55}
+
+/* odometer (mechanical) */
+.odo{display:inline-flex;gap:2px;padding:6px;border-radius:8px;background:#000;box-shadow:inset 0 0 0 1px rgba(255,255,255,.08),inset 0 10px 18px rgba(0,0,0,.8)}
+.odo .dr{position:relative;width:.66em;height:1.18em;overflow:hidden;border-radius:2px;background:linear-gradient(#050505,#191a1c 45%,#191a1c 55%,#050505);color:var(--white);font-weight:400}
+.odo .dr.sep{width:.34em;background:none;color:var(--mute);display:grid;place-items:center}
+.odo .st{position:absolute;left:0;right:0;top:0;display:flex;flex-direction:column;transition:transform 1.2s cubic-bezier(.2,.8,.2,1)}
+.odo .st span{height:1.18em;display:grid;place-items:center;line-height:1}
+.odo.big{font-size:46px}.odo.mid{font-size:28px}
+
+/* trade */
+.trade{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(30px,5vw,90px);align-items:start}
+@media (max-width:900px){.trade{grid-template-columns:minmax(0,1fr)}}
+.tf{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:34px}
+.tf .full{grid-column:1/-1}
+.tf label{display:grid;gap:8px;font-size:13px;color:var(--mute);min-width:0}
+.offer{border-radius:20px;border:1px solid var(--line);padding:clamp(22px,3vw,34px);background:var(--panel)}
+.offer .rng{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin:16px 0 12px}
+.offer .rng span{color:var(--mute)}
+.offer ul{list-style:none;margin:22px 0 0;padding:0;display:grid;gap:12px;font-size:14px;color:rgba(243,241,236,.75)}
+.offer li{display:flex;gap:12px}
+.offer li::before{content:"";flex:none;width:14px;height:1px;background:var(--white);margin-top:11px}
+.ok{display:flex;gap:12px;align-items:flex-start;margin-top:20px;padding:14px 16px;border-radius:12px;border:1px solid rgba(111,207,151,.35);background:rgba(111,207,151,.07);font-size:14px}
+.ok svg{flex:none;width:18px;height:18px;color:var(--go);margin-top:2px}
+.err{color:#ff9b88;font-size:13px;min-height:1em}
+
+/* visit */
+.vbg{position:absolute;right:-8%;top:0;width:78%;height:100%;object-fit:cover;object-position:60% 50%;opacity:.42;pointer-events:none;-webkit-mask-image:linear-gradient(to right,transparent,#000 45%),linear-gradient(to top,transparent,#000 40%);-webkit-mask-composite:source-in;mask-image:linear-gradient(to right,transparent,#000 45%);}
+#visit .wrap{position:relative}
+.visit{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,.7fr);gap:clamp(30px,5vw,90px);align-items:end}
+@media (max-width:900px){.visit{grid-template-columns:minmax(0,1fr)}}
+.visit h2{font-size:clamp(48px,8.5vw,150px);font-weight:400}
+.vc{display:grid;gap:22px;font-size:15px}
+.vc .st{display:inline-flex;align-items:center;gap:10px}
+.vc .st i{width:7px;height:7px;border-radius:50%;background:var(--go)}
+.vc .st.closed i{background:var(--stop)}
+.hours{display:grid;grid-template-columns:auto 1fr;gap:6px 24px;margin:0;color:rgba(243,241,236,.8)}
+.hours dt{color:var(--mute)}.hours dd{margin:0}
+.copyline{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.copyline .v{font-size:24px;letter-spacing:-.02em;user-select:all}
+.copy{height:32px;padding:0 12px;border-radius:999px;border:1px solid var(--line2);background:none;cursor:pointer;font-size:12px;color:var(--mute)}
+footer{border-top:1px solid var(--line);margin-top:clamp(80px,10vw,140px);padding-block:34px 44px;font-size:13px;color:var(--dim)}
+.foot{display:flex;flex-wrap:wrap;gap:16px 40px;justify-content:space-between}
+.foot p{margin:0;max-width:640px}
+.lnk{background:none;border:0;padding:0;color:var(--mute);text-decoration:underline;text-underline-offset:3px;cursor:pointer;font-size:13px}
+
+/* drawer */
+.scrim{position:fixed;inset:0;z-index:60;background:rgba(0,0,0,.6);opacity:0;visibility:hidden;transition:opacity .5s,visibility .5s}
+.scrim.open{opacity:1;visibility:visible}
+.vdp{position:fixed;top:0;right:0;bottom:0;z-index:61;width:min(720px,100vw);background:var(--night);border-left:1px solid var(--line);transform:translateX(102%);transition:transform .7s cubic-bezier(.7,0,.2,1);overflow-y:auto;overscroll-behavior:contain;padding-bottom:calc(30px + env(safe-area-inset-bottom,0px))}
+.vdp.open{transform:none}
+.vx{position:sticky;top:0;z-index:2;display:flex;justify-content:space-between;align-items:center;padding:16px 24px;background:rgba(11,12,14,.92);border-bottom:1px solid var(--line)}
+.vx span{font-size:13px;color:var(--mute)}
+.xb{width:40px;height:40px;border-radius:50%;border:1px solid var(--line2);background:none;cursor:pointer;display:grid;place-items:center}
+.vph{aspect-ratio:16/10;display:grid;place-items:end center;background:radial-gradient(58% 30% at 50% 82%,rgba(255,250,240,.14),transparent 70%),radial-gradient(90% 70% at 50% 20%,#1a1b1f,transparent 70%),linear-gradient(to bottom,#0d0e11,#111215 60%,#0c0d0f);overflow:hidden}
+.vph img{width:86%;max-height:86%;object-fit:contain;margin-bottom:6%}
+.vph img.full{width:100%;height:100%;object-fit:cover;margin:0}
+.vb{padding:26px 24px 0;display:grid;gap:26px}
+.vb h2{font-size:clamp(30px,4vw,44px);font-weight:400}
+.vb .sub{color:var(--mute);margin-top:8px;font-size:15px}
+.vprice{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px 24px;align-items:flex-end;padding:20px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.vprice strong{font-size:40px;font-weight:400;letter-spacing:-.04em;line-height:1}
+.vprice span{font-size:14px;color:var(--mute)}.vprice span b{color:var(--white);font-weight:500;font-size:18px}
+.specs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);margin:0}
+.specs div{background:var(--night);padding:14px 16px;min-width:0}
+.specs dt{font-size:12px;color:var(--mute);margin-bottom:4px}
+.specs dd{margin:0;font-size:15px;line-height:1.3}
+@media (max-width:520px){.specs{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.insp{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line)}
+.insp div{background:var(--night);padding:14px 16px}
+.insp b{display:block;font-size:22px;font-weight:400;letter-spacing:-.02em}
+.insp span{font-size:12px;color:var(--mute)}
+@media (max-width:520px){.insp{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.feat{columns:2;column-gap:28px;margin:0;padding:0;list-style:none;font-size:14.5px;color:rgba(243,241,236,.8)}
+.feat li{break-inside:avoid;padding:9px 0;border-bottom:1px solid var(--line)}
+@media (max-width:520px){.feat{columns:1}}
+.book{border-radius:16px;background:var(--panel);border:1px solid var(--line);padding:22px;display:grid;gap:16px}
+.book h3{font-size:22px;font-weight:400}
+.tog{display:flex;gap:4px;padding:4px;border-radius:999px;border:1px solid var(--line);width:max-content;max-width:100%}
+.tog button{height:34px;padding:0 16px;border-radius:999px;border:0;background:none;color:var(--mute);cursor:pointer;font-size:14px}
+.tog button[aria-pressed=true]{background:var(--white);color:var(--black)}
+.days{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px;scrollbar-width:none}
+.days button{flex:none;width:62px;padding:10px 0;border-radius:12px;border:1px solid var(--line2);background:none;cursor:pointer;display:grid;gap:2px;justify-items:center}
+.days small{font-size:11px;color:var(--mute)}
+.days b{font-size:19px;font-weight:400}
+.days button[aria-pressed=true]{background:var(--white);color:var(--black);border-color:var(--white)}
+.days button[aria-pressed=true] small{color:#555}
+.times{display:flex;flex-wrap:wrap;gap:8px}
+.times button{height:36px;padding:0 14px;border-radius:999px;border:1px solid var(--line2);background:none;cursor:pointer;font-size:14px}
+.times button[aria-pressed=true]{background:var(--white);color:var(--black);border-color:var(--white)}
+.times button:disabled{opacity:.3;text-decoration:line-through;cursor:not-allowed}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+@media (max-width:520px){.two{grid-template-columns:minmax(0,1fr)}}
+.book label{display:grid;gap:6px;font-size:13px;color:var(--mute)}
+dialog#credits{max-width:min(640px,92vw);border:1px solid var(--line);border-radius:18px;background:var(--panel);color:var(--white);padding:26px 28px}
+dialog#credits::backdrop{background:rgba(0,0,0,.7)}
+dialog#credits h3{font-size:22px;font-weight:400;margin-bottom:12px}
+dialog#credits ul{margin:0 0 16px;padding-left:18px;font-size:13.5px;line-height:1.7;color:rgba(243,241,236,.8)}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition-duration:.01ms!important}}
+</style>
+
+<div id="loader"><div class="ld"><div class="ld-mark">MILE ZERO</div><div class="ld-bar"><i id="ldBar"></i></div></div></div>
+
+<div id="av-concept" style="position:fixed;left:50%;bottom:14px;transform:translateX(-50%);z-index:9999;font:500 12px/1.3 system-ui,sans-serif;background:rgba(10,10,13,.88);color:#eeedfe;padding:8px 14px;border-radius:999px;border:1px solid rgba(129,121,223,.5);backdrop-filter:blur(8px);white-space:nowrap">Concept by <a href="/" style="color:#a59ee9;text-decoration:underline">Aerovise</a> &middot; not a real dealership</div>
+<header class="nav" id="nav">
+  <div class="nav-in wrap">
+    <a class="brand" href="#top" aria-label="Mile Zero Motor Co. home"><b>MILE ZERO</b><span>MOTOR CO. MIAMI</span></a>
+    <ul class="links">
+      <li><a href="#inventory">Inventory</a></li>
+      <li><a href="#finder">Find a car</a></li>
+      <li><a href="#compare">Compare</a></li>
+      <li><a href="#finance">Finance</a></li>
+      <li><a href="#trade">Sell or trade</a></li>
+      <li><a href="#visit">Visit</a></li>
+    </ul>
+    <a class="btn btn-w" href="#inventory" data-book>Book a test drive</a>
+    <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false"><svg width="16" height="10" viewBox="0 0 16 10" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M0 1h16M0 9h16"/></svg></button>
+  </div>
+</header>
+<nav class="menu" id="menu" aria-label="Menu"><a href="#inventory">Inventory</a><a href="#finder">Find a car</a><a href="#compare">Compare</a><a href="#finance">Finance</a><a href="#trade">Sell or trade</a><a href="#visit">Visit</a></nav>
+
+<main>
+<section class="hero" id="top" aria-label="Featured: 2023 Mercedes-AMG G 63 4x4 Squared">
+  <div class="stage" id="stage">
+    <div class="shot" id="s1">
+      <img class="off" id="i1off" src="assets/hero/front-off.jpg" alt="" width="1920" height="1280">
+      <img class="on" id="i1on" src="assets/hero/front-on.jpg" alt="Black Mercedes-Benz G-Class at night with its LED headlight rings on" width="1920" height="1280">
+      <span class="glow" id="gL"></span><span class="glow" id="gR"></span>
+    </div>
+    <div class="shot" id="s2">
+      <img id="i2" src="assets/hero/forest.jpg" alt="Matte black Mercedes-AMG G 63 4x4 Squared parked on a forest road" width="1920" height="1280" loading="eager">
+    </div>
+    <div class="vig"></div>
+    <div class="scrimL" id="scrimL"></div>
+    <div class="dark" id="dark"></div>
+
+    <div class="hc" id="hc">
+      <p class="lab"><i id="openDot"></i><span id="openNow">Showroom open until 8 PM</span></p>
+      <h1><span class="split"><span>Lights on</span></span><span class="split"><span>in Miami.</span></span></h1>
+      <div class="row">
+        <p class="lede">Pre-owned luxury and exotic cars, inspected across 187 points and kept on our floor in the Design District. We ship to all 48 contiguous states.</p>
+        <div class="cta"><a class="btn btn-w" href="#inventory">See all 19 cars</a><a class="btn btn-o" href="#finder">Find my car</a></div>
+      </div>
+    </div>
+
+    <div class="chapter" id="ch1"><p class="lab" style="margin-bottom:18px">Just arrived</p><h2>The G 63 4&times;4&sup2; is in.</h2><p class="lede">One owner, 4,210 miles, Night Black Magno. Here&rsquo;s what our inspection found.</p></div>
+
+    <div class="spec" data-at="1095,338" data-range="0.64,0.79" data-side="r"><span class="ln"></span><span class="dot"></span><span class="tx"><b>Roof light bar</b><span>Factory LED, all 18 segments working</span></span></div>
+    <div class="spec l" data-at="690,985" data-range="0.66,0.79" data-side="l"><span class="ln"></span><span class="dot"></span><span class="tx"><b>13.8 in clearance</b><span>Portal axles, checked for leaks</span></span></div>
+    <div class="spec l" data-at="618,718" data-range="0.62,0.79" data-side="l"><span class="ln"></span><span class="dot"></span><span class="tx"><b>577 hp</b><span>4.0L biturbo V8, 0&ndash;60 in 4.9 s</span></span></div>
+    <div class="spec" data-at="1065,975" data-range="0.68,0.79" data-side="r"><span class="ln"></span><span class="dot"></span><span class="tx"><b>22-inch forged</b><span>Tread at 9/32&Prime;, no curb rash</span></span></div>
+
+    <div class="buy" id="buy">
+      <p class="lab">Stock MZ-24231</p>
+      <h3>2023 Mercedes-AMG G 63 4&times;4&sup2;</h3>
+      <p class="meta">Night Black Magno over black Nappa. One owner, 4,210 miles.</p>
+      <div class="px"><strong class="tab">$298,500</strong><span>Est. payment<b class="tab" id="heroMo">$0/mo</b></span></div>
+      <div class="cta"><button class="btn btn-w" data-open="MZ-24231">Reserve</button><button class="btn btn-o" data-open="MZ-24231" data-drive>Test drive</button></div>
+    </div>
+
+    <ol class="prog" id="prog" aria-hidden="true"><li data-at="0">Arrival</li><li data-at="0.42">Walkaround</li><li data-at="0.6">Inspection</li><li data-at="0.84">Price</li></ol>
+    <div class="cue" id="cue"></div>
+  </div>
+</section>
+
+<section class="hz" id="fresh" aria-label="New arrivals">
+  <div class="hz-stage">
+    <div class="hz-floor"></div>
+    <div class="hz-head"><div><p class="lab" style="margin-bottom:18px">New this week</p><h2>Fresh off the truck.</h2></div><span class="count tab" id="hzCount">6 arrivals</span></div>
+    <div class="hz-track" id="hzTrack"></div>
+  </div>
+</section>
+
+<section class="sec" id="finder">
+  <div class="wrap">
+    <div class="head"><div><p class="lab">Find a car</p><h2>Set the combination. We&rsquo;ll pull the car.</h2></div><p class="lede">Turn the three rings to your budget, body style and seats. Drag them, use the arrows, or tab to a ring and use your arrow keys.</p></div>
+    <div class="lock">
+      <div class="dialwrap" id="dialwrap"><svg id="dial" viewBox="0 0 600 600" role="group" aria-label="Combination dial"></svg></div>
+      <div>
+        <div class="ctrl" id="ctrl"></div>
+        <div class="pull" id="pull" aria-live="polite"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="inventory">
+  <div class="wrap">
+    <div class="head"><div><p class="lab">Inventory</p><h2>Still on the floor.</h2></div><p class="lede">Every price includes our inspection, a full detail and a tank of fuel. Florida tax and tag are added when you sign.</p></div>
+    <div class="bar">
+      <div class="seg" id="invSeg">
+        <label><input type="radio" name="ib" value="All" checked><span>All</span></label>
+        <label><input type="radio" name="ib" value="SUV"><span>SUVs</span></label>
+        <label><input type="radio" name="ib" value="Coupe"><span>Coupes</span></label>
+        <label><input type="radio" name="ib" value="Sedan"><span>Sedans</span></label>
+        <label><input type="radio" name="ib" value="Convertible"><span>Convertibles</span></label>
+      </div>
+      <div style="display:flex;gap:16px;align-items:center;flex-wrap:wrap">
+        <span class="count tab" id="invCount">19 cars</span>
+        <select class="sel" id="sort" aria-label="Sort cars"><option value="new">Newest arrivals</option><option value="low">Price, low to high</option><option value="high">Price, high to low</option><option value="miles">Lowest miles</option><option value="hp">Most horsepower</option></select>
+      </div>
+    </div>
+    <div class="grid" id="grid"></div>
+  </div>
+</section>
+
+<section class="sec" id="compare">
+  <div class="wrap">
+    <div class="head"><div><p class="lab">Compare</p><h2>Pick two. Settle it.</h2></div><p class="lede">Choose any two cars on the floor. The better number in each row is highlighted.</p></div>
+    <div class="cmp">
+      <div class="cmp-car"><select class="sel" id="cmpA" aria-label="First car"></select><div class="ph"><img id="cmpAImg" alt=""></div></div>
+      <div class="cmp-car"><select class="sel" id="cmpB" aria-label="Second car"></select><div class="ph"><img id="cmpBImg" alt=""></div></div>
+      <div class="rows"><div id="cmpRows"></div><p class="verdict" id="verdict"></p></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="finance">
+  <div class="wrap">
+    <div class="head"><div><p class="lab">Finance</p><h2>What it really costs a month.</h2></div><p class="lede">Tax, our dealer fee and tag are already in the math, so this is close to the number you&rsquo;ll sign.</p></div>
+    <div class="fin">
+      <form class="form" id="finForm" onsubmit="return false">
+        <div class="fld"><label class="lb" for="finCar">Car</label><select class="in" id="finCar"></select></div>
+        <div class="fld"><label class="lb" for="finDown">Down payment <output id="finDownOut" class="tab"></output></label><input type="range" id="finDown" min="0" max="50" step="1" value="20"></div>
+        <div class="fld"><span class="lb">Term</span>
+          <div class="seg" style="width:max-content;max-width:100%">
+            <label><input type="radio" name="term" value="36"><span>36 mo</span></label><label><input type="radio" name="term" value="48"><span>48</span></label><label><input type="radio" name="term" value="60"><span>60</span></label><label><input type="radio" name="term" value="72" checked><span>72</span></label><label><input type="radio" name="term" value="84"><span>84</span></label>
+          </div></div>
+        <div class="fld"><span class="lb">Credit</span>
+          <div class="seg" style="width:max-content;max-width:100%">
+            <label><input type="radio" name="credit" value="5.49"><span>760+</span></label><label><input type="radio" name="credit" value="6.49" checked><span>700&ndash;759</span></label><label><input type="radio" name="credit" value="8.99"><span>640&ndash;699</span></label><label><input type="radio" name="credit" value="12.49"><span>Rebuilding</span></label>
+          </div></div>
+        <div class="fld"><label class="lb" for="finTrade">Trade-in value</label><input class="in tab" id="finTrade" inputmode="numeric" value="$0"></div>
+      </form>
+      <aside class="out" aria-live="polite">
+        <p class="lab" style="margin:0">Estimated monthly payment</p>
+        <div class="per"><div class="odo big tab" id="finOdo"></div><small>/mo</small></div>
+        <div class="fine" id="finApr"></div>
+        <dl id="finDl"></dl>
+        <button class="btn btn-w" style="width:100%" id="finCta">Get pre-qualified, no credit impact</button>
+        <p class="fine" style="margin:14px 0 0">Estimate only, not an offer of credit. Includes 7% Miami-Dade sales tax, a $999 dealer fee and $425 tag and title.</p>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="trade">
+  <div class="wrap trade">
+    <div>
+      <p class="lab" style="margin-bottom:22px">Sell or trade</p>
+      <h2 style="font-size:clamp(40px,5.4vw,84px);font-weight:400">Your car, our number, in two minutes.</h2>
+      <p class="lede" style="margin-top:22px">We buy cars even if you don&rsquo;t buy ours. Get a range now, then a firm offer by text after a 20-minute look.</p>
+      <form class="tf" id="tradeForm" novalidate>
+        <label>Year<select class="in" id="tYear"></select></label>
+        <label>Make<select class="in" id="tMake"></select></label>
+        <label class="full">Model<input class="in" id="tModel" placeholder="e.g. Cayenne GTS" autocomplete="off"></label>
+        <label>Miles<input class="in tab" id="tMiles" inputmode="numeric" placeholder="e.g. 24,000"></label>
+        <label>Condition<select class="in" id="tCond"><option value="1">Like new</option><option value="0.94" selected>Clean</option><option value="0.86">Some wear</option><option value="0.75">Needs work</option></select></label>
+        <div class="full" style="display:flex;gap:14px;flex-wrap:wrap;align-items:center"><button class="btn btn-w" type="submit">Show my range</button><span class="err" id="tErr"></span></div>
+      </form>
+    </div>
+    <div class="offer" aria-live="polite">
+      <p class="lab" style="margin:0">Estimated range</p>
+      <div class="rng"><div class="odo mid tab" id="tLo"></div><span>to</span><div class="odo mid tab" id="tHi"></div></div>
+      <p class="fine" id="tWhat">Example for a 2021 Porsche Cayenne with 24,000 miles in clean condition.</p>
+      <ul><li>Firm offer by text within 2 hours of your visit</li><li>We pay off your loan and handle the title</li><li>Offer holds for 7 days or 300 miles</li></ul>
+      <div id="tSent"></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="visit" style="overflow:hidden">
+  <img class="vbg" src="assets/hero/front-on.jpg" alt="" loading="lazy">
+  <div class="wrap visit">
+    <div><p class="lab" style="margin-bottom:22px">Visit</p><h2>Come see it in person.</h2></div>
+    <div class="vc">
+      <span class="st" id="vSt"><i></i><span>Open now</span></span>
+      <div><div class="lab" style="margin-bottom:6px">Showroom</div>4171 NE 2nd Avenue<br>Miami, FL 33137</div>
+      <dl class="hours"><dt>Mon&ndash;Fri</dt><dd>9 AM &ndash; 8 PM</dd><dt>Saturday</dt><dd>10 AM &ndash; 7 PM</dd><dt>Sunday</dt><dd>11 AM &ndash; 5 PM</dd></dl>
+      <div><div class="lab" style="margin-bottom:6px">Sales</div><div class="copyline"><span class="v tab">(305) 555-0188</span><button class="copy" data-copy="(305) 555-0188">Copy</button></div></div>
+    </div>
+  </div>
+  <footer class="wrap"><div class="foot">
+    <p>&copy; 2026 Mile Zero Motor Co. Prices exclude tax, tag, title and a $999 dealer fee. Concept site designed and built by Aerovise. Mile Zero Motor Co. is a fictional dealership; vehicles shown for demonstration.</p>
+    <p>Photography from Unsplash and Wikimedia Commons. <button class="lnk" id="creditsBtn">Photo credits</button></p>
+  </div></footer>
+</section>
+</main>
+
+<div class="scrim" id="scrim"></div>
+<aside class="vdp" id="vdp" role="dialog" aria-modal="true" aria-labelledby="vdpTitle" aria-hidden="true">
+  <div class="vx"><span id="vdpStock"></span><button class="xb" id="vdpClose" aria-label="Close"><svg width="12" height="12" viewBox="0 0 12 12" stroke="currentColor" stroke-width="1.4"><path d="M1 1l10 10M11 1L1 11"/></svg></button></div>
+  <div class="vph"><img id="vdpImg" alt=""></div>
+  <div class="vb" id="vdpBody"></div>
+</aside>
+<dialog id="credits"><h3>Photo credits</h3><ul id="creditList"></ul><p class="fine">Studio images were cut out from their original backgrounds and plates were covered. Derivatives keep their source license.</p><button class="btn btn-o" id="creditsClose" style="margin-top:12px">Close</button></dialog>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+<script type="module" src="js/app.js"></script>

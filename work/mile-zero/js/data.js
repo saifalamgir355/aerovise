@@ -1,0 +1,118 @@
+// Mile Zero Motor Co. — floor inventory (concept data)
+export const CARS = [
+  { id: 'MZ-24231', slug: 'g63-forest', photo: 'assets/hero/forest.jpg', year: 2023, make: 'Mercedes-AMG', model: 'G 63 4×4²', trim: '', body: 'SUV',
+    price: 298500, miles: 4210, ext: 'Night Black Magno', int: 'Black Nappa with red stitching', engine: '4.0L biturbo V8', hp: 577, zero60: 4.9,
+    drive: '4WD', trans: '9-speed AMG Speedshift', seats: 5, mpg: '13 / 15', owners: 1, arrived: 'Nov 27', vin: '…PX441902',
+    tags: ['Just in', 'Featured'], features: ['Portal axles, 13.8 in ground clearance', 'Roof-mounted LED light bar', 'AMG Night Package', 'Burmester surround sound', 'Three locking differentials', '22-inch forged wheels'] },
+  { id: 'MZ-24187', slug: 'ferrari-458', year: 2015, make: 'Ferrari', model: '458 Spider', trim: '', body: 'Convertible',
+    price: 219900, miles: 9812, ext: 'Rosso Corsa', int: 'Crema leather', engine: '4.5L naturally aspirated V8', hp: 562, zero60: 3.0,
+    drive: 'RWD', trans: '7-speed dual-clutch', seats: 2, mpg: '13 / 17', owners: 1, arrived: 'Nov 21', vin: '…F0204193',
+    tags: ['1 owner', 'Featured'], features: ['Carbon-ceramic brakes', 'Daytona racing seats', 'Carbon fiber steering wheel with LEDs', 'Front axle lift', 'Scuderia shields', '20-inch forged wheels'] },
+  { id: 'MZ-24203', slug: 'rr-cullinan', year: 2021, make: 'Rolls-Royce', model: 'Cullinan', trim: '', body: 'SUV',
+    price: 279900, miles: 14260, ext: 'Arctic White', int: 'Seashell & Navy leather', engine: '6.75L twin-turbo V12', hp: 563, zero60: 4.8,
+    drive: 'AWD', trans: '8-speed automatic', seats: 5, mpg: '12 / 20', owners: 1, arrived: 'Nov 18', vin: '…MU203812',
+    tags: ['1 owner'], features: ['Starlight headliner', 'Viewing Suite rear seats', 'Rear theater configuration', 'Bespoke audio', 'Night vision', 'Lambswool floor mats'] },
+  { id: 'MZ-24211', slug: 'bmw-m5', year: 2025, make: 'BMW', model: 'M5', trim: 'Sedan', body: 'Sedan',
+    price: 118900, miles: 1940, ext: 'Marina Bay Blue', int: 'Black Merino leather', engine: '4.4L twin-turbo V8 hybrid', hp: 717, zero60: 3.4,
+    drive: 'AWD', trans: '8-speed M Steptronic', seats: 5, mpg: '— / —', owners: 1, arrived: 'Nov 24', vin: '…SCR41522',
+    tags: ['Just in', 'Under 2k mi'], features: ['M Driver’s Package', 'Carbon roof', 'Bowers & Wilkins Diamond audio', 'M carbon bucket seats', 'Driving Assistant Professional', 'Soft-close doors'] },
+  { id: 'MZ-24098', slug: 'mb-g550', year: 2017, make: 'Mercedes-Benz', model: 'G 550', trim: '4MATIC', body: 'SUV',
+    price: 82500, miles: 38410, ext: 'Palladium Silver', int: 'Black Nappa leather', engine: '4.0L biturbo V8', hp: 416, zero60: 5.6,
+    drive: '4WD', trans: '7-speed automatic', seats: 5, mpg: '13 / 14', owners: 2, arrived: 'Nov 02', vin: '…HX275019',
+    tags: [], features: ['Three locking differentials', 'designo heated & ventilated seats', 'Harman Kardon audio', 'Power sunroof', 'Rear-seat entertainment', 'Running boards'] },
+  { id: 'MZ-24166', slug: 'range-rover', year: 2023, make: 'Land Rover', model: 'Range Rover', trim: 'SE P400', body: 'SUV',
+    price: 104800, miles: 11820, ext: 'Batumi Gold', int: 'Perlino leather', engine: '3.0L turbo I6 mild hybrid', hp: 395, zero60: 5.7,
+    drive: 'AWD', trans: '8-speed automatic', seats: 5, mpg: '19 / 24', owners: 1, arrived: 'Nov 14', vin: '…PA081377',
+    tags: ['1 owner'], features: ['All-wheel steering', 'Meridian Signature sound', 'Heated & cooled massage seats', 'Panoramic roof', 'Air suspension', 'Head-up display'] },
+  { id: 'MZ-24219', slug: 'lambo-urus', year: 2025, make: 'Lamborghini', model: 'Urus', trim: 'SE', body: 'SUV',
+    price: 264900, miles: 2310, ext: 'Verde Selvans', int: 'Nero Ade leather', engine: '4.0L twin-turbo V8 hybrid', hp: 789, zero60: 3.3,
+    drive: 'AWD', trans: '8-speed automatic', seats: 5, mpg: '— / —', owners: 1, arrived: 'Nov 25', vin: '…SLA06412',
+    tags: ['Just in'], features: ['23-inch Taigete wheels in bronze', 'Carbon-ceramic brakes', 'Bang & Olufsen 3D audio', 'Ambient lighting pack', 'Night vision', 'Soft-close doors'] },
+  { id: 'MZ-24120', slug: 'bentley-gt', year: 2020, make: 'Bentley', model: 'Continental GT', trim: 'First Edition', body: 'Coupe',
+    price: 149800, miles: 18740, ext: 'Sequin Blue', int: 'Beluga & Linen hide', engine: '6.0L twin-turbo W12', hp: 626, zero60: 3.6,
+    drive: 'AWD', trans: '8-speed dual-clutch', seats: 4, mpg: '12 / 20', owners: 1, arrived: 'Nov 07', vin: '…LC074410',
+    tags: ['1 owner'], features: ['Rotating display', 'Naim for Bentley audio', 'Diamond-knurled controls', 'Mulliner Driving Specification', 'Touring Specification', '22-inch wheels'] },
+  { id: 'MZ-24177', slug: 'mb-s580', year: 2022, make: 'Mercedes-Benz', model: 'S 580', trim: '4MATIC', body: 'Sedan',
+    price: 86900, miles: 21300, ext: 'Diamond White', int: 'Macchiato Beige Nappa', engine: '4.0L biturbo V8 mild hybrid', hp: 496, zero60: 4.4,
+    drive: 'AWD', trans: '9-speed automatic', seats: 5, mpg: '17 / 26', owners: 1, arrived: 'Nov 16', vin: '…NA112098',
+    tags: ['Certified'], features: ['Rear Executive Seat Package', 'Burmester 4D audio', 'Augmented-reality head-up display', 'Rear-axle steering', 'Energizing comfort', 'Night Package'] },
+  { id: 'MZ-24208', slug: 'cadillac-escalade', year: 2025, make: 'Cadillac', model: 'Escalade ESV', trim: 'Sport Platinum', body: 'SUV',
+    price: 112500, miles: 4120, ext: 'Crystal White Tricoat', int: 'Jet Black semi-aniline', engine: '6.2L V8', hp: 420, zero60: 6.0,
+    drive: '4WD', trans: '10-speed automatic', seats: 7, mpg: '14 / 19', owners: 1, arrived: 'Nov 22', vin: '…SR193551',
+    tags: ['Just in'], features: ['Super Cruise', '55-inch curved OLED display', 'AKG Studio Reference audio', 'Second-row captain’s chairs', 'Magnetic Ride Control', 'Air Ride suspension'] },
+  { id: 'MZ-24140', slug: 'rr-ghost', year: 2022, make: 'Rolls-Royce', model: 'Ghost', trim: 'Black Badge', body: 'Sedan',
+    price: 309900, miles: 6880, ext: 'Arctic White', int: 'Black & Forge Yellow', engine: '6.75L twin-turbo V12', hp: 592, zero60: 4.5,
+    drive: 'AWD', trans: '8-speed automatic', seats: 5, mpg: '12 / 19', owners: 1, arrived: 'Nov 10', vin: '…NU204716',
+    tags: ['1 owner', 'Low miles'], features: ['Illuminated fascia', 'Starlight headliner', 'Technical fibre veneers', 'Rear massage seats', 'Bespoke audio', 'Black Badge forged wheels'] },
+  { id: 'MZ-24195', slug: 'porsche-911', year: 2025, make: 'Porsche', model: '911 Carrera', trim: 'Cabriolet', body: 'Convertible',
+    price: 152400, miles: 2980, ext: 'Ice Grey Metallic', int: 'Black / Bordeaux leather', engine: '3.0L twin-turbo flat-6', hp: 388, zero60: 4.0,
+    drive: 'RWD', trans: '8-speed PDK', seats: 4, mpg: '18 / 25', owners: 1, arrived: 'Nov 20', vin: '…SS227830',
+    tags: ['Under 3k mi'], features: ['Sport Chrono Package', 'Front axle lift', 'BOSE surround sound', 'Sport exhaust', '21-inch RS Spyder wheels', 'Wind deflector'] },
+  { id: 'MZ-24061', slug: 'mclaren-720s', year: 2019, make: 'McLaren', model: '720S', trim: 'Performance', body: 'Coupe',
+    price: 219800, miles: 8450, ext: 'McLaren Orange', int: 'Carbon Black Alcantara', engine: '4.0L twin-turbo V8', hp: 710, zero60: 2.8,
+    drive: 'RWD', trans: '7-speed dual-clutch', seats: 2, mpg: '15 / 22', owners: 2, arrived: 'Oct 29', vin: '…KW002614',
+    tags: [], features: ['Carbon fiber exterior pack', 'Vehicle lift', 'Bowers & Wilkins audio', 'Variable Drift Control', 'Electrochromic roof', 'Track telemetry'] },
+  { id: 'MZ-24224', slug: 'ferrari-296', year: 2023, make: 'Ferrari', model: '296 GTB', trim: '', body: 'Coupe',
+    price: 318500, miles: 3120, ext: 'Rosso Imola', int: 'Nero leather', engine: '3.0L twin-turbo V6 hybrid', hp: 819, zero60: 2.9,
+    drive: 'RWD', trans: '8-speed dual-clutch', seats: 2, mpg: '— / —', owners: 1, arrived: 'Nov 26', vin: '…P0287744',
+    tags: ['Just in', 'Featured'], features: ['Assetto Fiorano wing', 'Passenger display', 'Carbon racing seats', 'Suspension lifter', 'JBL Professional audio', 'Scuderia shields'] },
+  { id: 'MZ-24154', slug: 'bmw-m8', year: 2022, make: 'BMW', model: 'M8 Competition', trim: 'Coupe', body: 'Coupe',
+    price: 94800, miles: 12940, ext: 'Brands Hatch Grey', int: 'Silverstone Merino', engine: '4.4L twin-turbo V8', hp: 617, zero60: 3.0,
+    drive: 'AWD', trans: '8-speed M Steptronic', seats: 4, mpg: '15 / 21', owners: 1, arrived: 'Nov 12', vin: '…NCJ14290',
+    tags: [], features: ['M Driver’s Package', 'Carbon fiber roof', 'Bowers & Wilkins audio', 'M carbon-ceramic brakes', 'Night vision', 'Ventilated seats'] },
+  { id: 'MZ-24131', slug: 'audi-etron-gt', year: 2022, make: 'Audi', model: 'e-tron GT', trim: 'Premium Plus', body: 'Sedan',
+    price: 56900, miles: 16200, ext: 'Kemora Gray', int: 'Black Dinamica', engine: 'Dual-motor electric', hp: 522, zero60: 3.9,
+    drive: 'AWD', trans: '2-speed automatic', seats: 5, mpg: '238 mi range', owners: 1, arrived: 'Nov 08', vin: '…N7900641',
+    tags: ['Electric'], features: ['22 kW onboard charger', 'Bang & Olufsen 3D audio', 'Matrix LED headlights', 'Panoramic glass roof', 'Head-up display', 'Air suspension'] },
+  { id: 'MZ-24170', slug: 'corvette-c8', year: 2022, make: 'Chevrolet', model: 'Corvette Stingray', trim: '3LT Z51', body: 'Coupe',
+    price: 71400, miles: 7640, ext: 'Torch Red', int: 'Adrenaline Red', engine: '6.2L V8', hp: 495, zero60: 2.9,
+    drive: 'RWD', trans: '8-speed dual-clutch', seats: 2, mpg: '15 / 27', owners: 1, arrived: 'Nov 15', vin: '…N5102873',
+    tags: ['1 owner'], features: ['Z51 Performance Package', 'Front lift with memory', 'Performance data recorder', 'Bose 14-speaker audio', 'Removable roof panel', 'Magnetic Ride Control'] },
+  { id: 'MZ-24044', slug: 'amg-gt', year: 2016, make: 'Mercedes-AMG', model: 'GT S', trim: '', body: 'Coupe',
+    price: 72900, miles: 19850, ext: 'Solarbeam Yellow', int: 'Black Nappa', engine: '4.0L biturbo V8', hp: 503, zero60: 3.7,
+    drive: 'RWD', trans: '7-speed dual-clutch', seats: 2, mpg: '16 / 22', owners: 2, arrived: 'Oct 24', vin: '…GA004117',
+    tags: [], features: ['AMG Dynamic Plus', 'Carbon-ceramic brakes', 'Burmester audio', 'AMG Performance exhaust', 'Carbon interior trim', 'Panoramic roof'] },
+  { id: 'MZ-24109', slug: 'aston-dbx', year: 2021, make: 'Aston Martin', model: 'DBX', trim: '', body: 'SUV',
+    price: 98700, miles: 22600, ext: 'Midnight Blue', int: 'Tan Caithness leather', engine: '4.0L twin-turbo V8', hp: 542, zero60: 4.3,
+    drive: 'AWD', trans: '9-speed automatic', seats: 5, mpg: '15 / 20', owners: 1, arrived: 'Nov 04', vin: '…MTV06218',
+    tags: ['1 owner'], features: ['Panoramic roof', 'Aston Martin premium audio', '22-inch wheels', '360-degree camera', 'Heated & cooled seats', 'Air suspension'] },
+];
+
+export const CREDITS = [
+  ['Mercedes-AMG G 63 4×4² (hero)', 'Franco (@francotheshooter)', 'Unsplash License'],
+  ['Mercedes-Benz G-Class at night (hero)', 'Alex Haney (@alexhaney)', 'Unsplash License'],
+  ['Ferrari 458', 'Michael Barera', 'CC BY-SA 4.0'],
+  ['Rolls-Royce Cullinan', 'Vauxford', 'CC BY-SA 4.0'],
+  ['BMW M5 (G90)', 'Alexander Migl', 'CC BY-SA 4.0'],
+  ['Mercedes-Benz G-Class (W463)', 'Julian Herzog', 'CC BY 4.0'],
+  ['Range Rover (L460)', 'Vauxford', 'CC BY-SA 4.0'],
+  ['Lamborghini Urus SE', 'Alexander Migl', 'CC BY-SA 4.0'],
+  ['Bentley Continental GT First Edition', 'Alexandre Prevot', 'CC BY-SA 2.0'],
+  ['Mercedes-Benz S-Class (W223)', 'Alexander Migl', 'CC BY-SA 4.0'],
+  ['Cadillac Escalade ESV', 'BuickCentury04', 'CC BY-SA 4.0'],
+  ['Rolls-Royce Ghost Black Badge', 'Mr.choppers', 'CC BY-SA 3.0'],
+  ['Porsche 911 Carrera Cabriolet (992)', 'Alexander Migl', 'CC BY-SA 4.0'],
+  ['McLaren 720S', 'Vauxford', 'CC BY-SA 4.0'],
+  ['Ferrari 296 GTB', 'Max Baillie', 'CC BY-SA 4.0'],
+  ['BMW M8 Competition', 'Alexander Migl', 'CC BY-SA 4.0'],
+  ['Audi e-tron GT', 'Alexander Migl', 'CC BY-SA 4.0'],
+  ['Chevrolet Corvette C8', 'Alexander Migl', 'CC BY-SA 4.0'],
+  ['Mercedes-AMG GT', 'Thesupermat', 'CC BY-SA 4.0'],
+  ['Aston Martin DBX', 'Mr.choppers', 'CC BY-SA 3.0'],
+];
+
+// Florida sales tax 6% + Miami-Dade surtax 1%
+export const TAX = 0.07, DEALER_FEE = 999, TAG_TITLE = 425;
+
+export function monthly(principal, aprPct, months) {
+  const r = aprPct / 100 / 12;
+  if (principal <= 0) return 0;
+  if (r === 0) return principal / months;
+  return principal * r / (1 - Math.pow(1 + r, -months));
+}
+export function estMonthly(price, { down = 0.2, apr = 6.49, term = 72 } = {}) {
+  const financed = price * (1 + TAX) + DEALER_FEE + TAG_TITLE - price * down;
+  return monthly(financed, apr, term);
+}
+export const usd = (n, d = 0) => '$' + Number(n).toLocaleString('en-US', { minimumFractionDigits: d, maximumFractionDigits: d });
+export const num = n => Number(n).toLocaleString('en-US');

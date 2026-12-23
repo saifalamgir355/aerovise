@@ -1,50 +1,24 @@
-# Aerovise — static site
+# Aerovise — static site (v6)
 
-Plain HTML + built Tailwind CSS + vanilla JS. No framework, no build step on the server.
-Engines: GSAP + ScrollTrigger, Lenis, Motion (Framer Motion's vanilla engine), hls.js (on demand). All vendored in `assets/js/vendor`.
+Plain HTML, one CSS file and one small JS file. No framework and no build step.
 
-## Edit
-- Content: `index.html`
-- Email / WhatsApp / reviews / hero video: top of `assets/js/main.js` (`CONFIG`)
-- Styles: `src/input.css` → rebuild CSS (below)
-- Work screenshots: `assets/works/<name>.jpg` (1600×840). In `index.html`, set the project's `<img src="assets/works/<name>.jpg">`.
+## Files
+- `index.html` — all page content (work cards, services, FAQ, contact)
+- `assets/css/site.css` — styles and type system
+- `assets/js/site.js` — menu, work filter, brief form, WhatsApp links. Email and WhatsApp number are at the top in `CONFIG`.
+- `assets/fonts/` — Mona Sans (variable, all text) and a Fraunces subset (the "Aerovise." wordmark only)
+- `assets/works/<name>.jpg` — work screenshots, 1600 px wide
+- `work/` — concept sites (Mile Zero, XGen). Both are `noindex` and carry a "concept by Aerovise" banner.
 
-## Rebuild CSS (only after editing `src/input.css` or adding new Tailwind classes)
-```
-npm install
-npm run build
-```
-`assets/css/styles.css` is committed, so GitHub Pages needs no build.
+## Add a project
+Copy one `<li class="work">` block in `index.html`, change the text, link and image, and set `data-kind="client"` or `data-kind="concept"`. The filter counts update automatically.
 
 ## Preview locally
 ```
-npm run serve
+npx serve .
 ```
 
-## Deploy on GitHub Pages (PowerShell)
-```
-cd C:\Sites\aerovise
-git init
-git add .
-git commit -m "Aerovise v5"
-git branch -M main
-git remote add origin https://github.com/saifalamgir355/aerovise.git
-git push -u origin main
-```
-GitHub → repo → Settings → Pages → Source: `main` / `/ (root)` → Custom domain: `aerovise.tech` → Enforce HTTPS.
-`CNAME` and `.nojekyll` are already in the repo.
+## Deploy
+GitHub Pages serves the `main` branch. Push to `main` (or upload files on github.com) and the site updates in about a minute. `CNAME` and `.nojekyll` are already in the repo.
 
-## DNS (Spaceship)
-- `A` `@` → `185.199.108.153`, `185.199.109.153`, `185.199.110.153`, `185.199.111.153`
-- `CNAME` `www` → `saifalamgir355.github.io`
-- Delete old Cloudflare records for `aerovise.tech`. If nameservers point to Cloudflare, switch back to Spaceship nameservers.
-
-## Adding a new work (v5.1)
-
-1. Take a homepage screenshot (about 1900 px wide). Save it as `assets/works/<name>.jpg` (1600 px wide, JPG).
-2. In `index.html`, copy one `<article class="work ...">` block inside `#work`.
-3. Change: `href`, `data-preview`, `data-title`, `b-url` text, `img src`, `data-fallback`, title, chips, description.
-4. Update the "Sites live" counter: `data-count="7"` (search for it).
-5. Rebuild CSS only if you add new Tailwind classes: `npm install` then `npm run build`.
-
-Current works (7): Alhayat Alsaeeda, S.R Enterprise, Femmorah, Emorah, M/S Alamgir, King's Auto Complex, Sagarika Ship Breaking.
+Current works: Vidogi Salon, Accu Tech Limited (preview), Femmorah, Emorah, Alhayat Alsaeeda, S.R Enterprise, M/S Alamgir, King's Auto Complex, Sagarika Ship Breaking. Concepts: Mile Zero Motor Co., XGen Group.
