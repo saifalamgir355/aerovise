@@ -265,25 +265,49 @@
   }
   onScroll();
 
-  /* ---------- Reel video ---------- */
-  const vid = $('#reel-video'), snd = $('#sound');
-  if (vid) {
-    const load = () => { if (!vid.src) { vid.src = vid.dataset.src; } };
+  /* ---------- Video reels ---------- */
+  const vbtns = $$('.vphone');
+  if (vbtns.length) {
+    const cards = vbtns.map((btn) => ({ btn, v: $('video', btn), use: $('.vtap use', btn), label: $('.vtap span', btn), seen: false }));
+    const load = (c) => { if (!c.v.src) c.v.src = c.v.dataset.src; };
+    const setSound = (c, on) => {
+      c.v.muted = !on;
+      c.btn.setAttribute('aria-pressed', String(on));
+      c.use.setAttribute('href', on ? '#i-vol' : '#i-mute');
+      c.label.textContent = on ? 'Sound on' : 'Tap for sound';
+    };
+    const sync = (c) => {
+      if (c.seen && (!reduce || !c.v.muted)) { load(c); c.v.play().catch(() => {}); }
+      else { c.v.pause(); if (!c.v.muted && !c.seen) setSound(c, false); }
+    };
     if ('IntersectionObserver' in window) {
-      new IntersectionObserver((ents) => ents.forEach((en) => {
-        if (en.isIntersecting) { load(); if (!reduce) vid.play().catch(() => {}); }
-        else vid.pause();
-      }), { rootMargin: '200px 0px' }).observe(vid);
-    } else load();
-    snd.addEventListener('click', () => {
-      load();
-      vid.muted = !vid.muted;
-      if (!vid.muted) { vid.currentTime = 0; vid.play().catch(() => {}); }
-      snd.setAttribute('aria-pressed', String(!vid.muted));
-      $('use', snd).setAttribute('href', vid.muted ? '#i-mute' : '#i-vol');
-      $('span', snd).textContent = vid.muted ? 'Sound on' : 'Sound off';
-    });
+      const io = new IntersectionObserver((ents) => ents.forEach((en) => {
+        const c = cards.find((x) => x.v === en.target);
+        c.seen = en.intersectionRatio >= 0.6;
+        sync(c);
+      }), { threshold: [0, 0.6, 1] });
+      cards.forEach((c) => io.observe(c.v));
+    }
+    cards.forEach((c) => c.btn.addEventListener('click', () => {
+      load(c);
+      if (c.v.muted) {
+        cards.forEach((o) => { if (o !== c && !o.v.muted) { setSound(o, false); sync(o); } });
+        setSound(c, true);
+        c.v.currentTime = 0;
+        c.v.play().catch(() => {});
+      } else {
+        setSound(c, false);
+        sync(c);
+      }
+    }));
+    document.addEventListener('visibilitychange', () => { if (document.hidden) cards.forEach((c) => c.v.pause()); else cards.forEach(sync); });
   }
+
+  /* ---------- Prefill brief from CTAs ---------- */
+  $$('[data-need]').forEach((a) => a.addEventListener('click', () => {
+    const r = $(`input[name="need"][value="${a.dataset.need}"]`);
+    if (r) r.checked = true;
+  }));
 
   /* ---------- Live code lab ---------- */
   const codeEl = $('#code'), pv = $('#pv'), labBars = $$('#lab-steps i');

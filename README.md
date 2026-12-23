@@ -26,3 +26,9 @@ npx serve .
 GitHub Pages serves the `main` branch. Push to `main` (or upload files on github.com) and the site updates in about a minute. `CNAME` and `.nojekyll` are already in the repo.
 
 Current works: Vidogi Salon, Accu Tech Limited (preview), Femmorah, Emorah, Alhayat Alsaeeda, S.R Enterprise, M/S Alamgir, King's Auto Complex, Sagarika Ship Breaking. Concepts: Mile Zero Motor Co., XGen Group.
+
+## v7.5 (Dec 2026)
+- New Video section (#video): four reels in phone frames. Muted autoplay when on screen, tap for sound (one at a time). Files in assets/media (reel*.mp4 720x1280, poster-*.jpg).
+- Services now has three cards: Websites, AI automation, Video (reels, brand videos, SaaS launch promos, animated promos).
+- Brief form has a "Video or reels" option; "Get a video quote" preselects it.
+- S.R Enterprise screenshot replaced with the current light site.
