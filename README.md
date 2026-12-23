@@ -12,7 +12,7 @@ Plain HTML, one CSS file and one small JS file. No framework and no build step.
 - `work/` — concept sites (Mile Zero, XGen). Both are `noindex` and carry a "concept by Aerovise" banner.
 
 ## Brief form
-The form posts to FormSubmit (`https://formsubmit.co/ajax/aerovise9@gmail.com`), which emails each brief to aerovise9@gmail.com. The first submission sends an "Activate Form" email; click it once and every brief after that arrives in the inbox.
+The form posts to Web3Forms (`https://api.web3forms.com/submit`) with the public access key in `CONFIG.formKey`. Each brief is emailed to aerovise9@gmail.com. Manage the form at app.web3forms.com (sign in with Google as aerovise9@gmail.com).
 
 ## Add a project
 Copy one `<li class="work">` block in `index.html`, change the text, link and image, and set `data-kind="client"` or `data-kind="concept"`. The filter counts update automatically.

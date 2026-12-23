@@ -5,7 +5,8 @@
     email: 'aerovise9@gmail.com',
     whatsapp: '8801978897347',
     waText: 'Hi Aerovise, I would like to talk about a website for my business.',
-    formEndpoint: 'https://formsubmit.co/ajax/aerovise9@gmail.com'
+    formEndpoint: 'https://api.web3forms.com/submit',
+    formKey: 'b295c548-bc36-4d89-b81b-8d1656991019' // Web3Forms public access key (safe in client code)
   };
   const $ = (s, r = document) => r.querySelector(s);
   const $$ = (s, r = document) => [...r.querySelectorAll(s)];
@@ -310,7 +311,7 @@
     else showAll();
   }
 
-  /* ---------- Brief form -> email (FormSubmit) ---------- */
+  /* ---------- Brief form -> email (Web3Forms) ---------- */
   const form = $('#brief');
   if (form) {
     const btn = $('#send'), errBox = $('#form-error');
@@ -353,17 +354,22 @@
       if (d._honey) return; // bot
       btn.classList.add('busy'); $('.lbl', btn).textContent = 'Sending…';
       try {
+        const ctrl = new AbortController(); const to = setTimeout(() => ctrl.abort(), 20000);
         const res = await fetch(CONFIG.formEndpoint, {
-          method: 'POST',
+          method: 'POST', signal: ctrl.signal,
           headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
           body: JSON.stringify({
-            _subject: `New project brief: ${d.name}${d.business !== '—' ? ' (' + d.business + ')' : ''}`,
-            _template: 'table', _captcha: 'false',
-            Name: d.name, email: d.email, Business: d.business, 'WhatsApp / phone': d.phone,
-            Need: d.need, Budget: d.budget, Timeline: d.timeline, 'Current website': d.website, Message: d.message,
-            'Sent from': location.href
+            access_key: CONFIG.formKey,
+            subject: `New project brief: ${d.name}${d.business !== '—' ? ' (' + d.business + ')' : ''}`,
+            from_name: 'Aerovise website',
+            replyto: d.email,
+            name: d.name, email: d.email, business: d.business, 'whatsapp / phone': d.phone,
+            need: d.need, budget: d.budget, timeline: d.timeline, 'current website': d.website, message: d.message,
+            'sent from': location.href,
+            botcheck: ''
           })
         });
+        clearTimeout(to);
         const j = await res.json().catch(() => ({}));
         const success = res.ok && (j.success === true || j.success === 'true');
         if (!success) throw new Error(j.message || 'Send failed');
